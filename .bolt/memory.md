@@ -1,58 +1,62 @@
-# Project Memory — Lekkage Opsporen Rotterdam
+# Project: Lekkage Rapport Rotterdam
 
-## Centrale websiteconfiguratie
+## Identiteit
+- **Bedrijfsnaam:** Lekkage Rapport Rotterdam (servicenaam van de website)
+- **Productiedomein:** https://www.lekkage-rapport-rotterdam.nl
+- **Client ID:** lekkage-rapport-rotterdam
+- **Publiek contactadres:** info@lekkage-rapport-rotterdam.nl (online contactformulier via ContactMessageModal)
+- **Telefoon / WhatsApp:** +31 6 1289 2333 (bestaand nummer, behouden)
+- **Centraal dashboard:** https://lekdetectie.leadswebdashagency.nl/api/leads
+- **Webhook / lead router:** https://webdash-lead-router.little-king-94cc.workers.dev
+- **Telegram chat id:** 8585622183
+- **E-mailnotificaties:** uitgeschakeld (`email_notifications_enabled: false`, `ontvanger_email: ''`)
+- **Uitvoerende organisatie en operationele gegevens (adres, openingstijden):** behouden vanuit de oorspronkelijke opdrachtgever.
 
-- Alle websitegebonden identificatiegegevens lopen via `src/config/site.mjs`:
-  - domain: https://www.lekkage-opsporen-rotterdam.nl
-  - clientId: lekkage-opsporen-rotterdam
-  - companyName: Lekkage Opsporen Rotterdam
-  - publicEmail: info@lekkage-opsporen-rotterdam.nl
-  - portalUrl/portalUrls: https://lekdetectie.leadswebdashagency.nl/api/leads
-- `astro.config.mjs` importeert `siteConfig` voor de `site`-property.
-- `src/lib/data.ts` importeert `siteConfig` voor domain, clientId, portalUrl(s) en publicEmail.
-- Bij duplicatie van dit project alleen `src/config/site.mjs` aanpassen; alle SEO-bestanden volgen automatisch.
+## Positionering
+Technisch expertisebureau voor lekdetectie, schadeonderzoek en professionele lekkagerapportage in Rotterdam en omgeving. Doelgroepen: verzekering, VvE, huurders/verhuurders, vastgoedbeheer en particulieren. Communicatie in professioneel, toegankelijk Nederlands (u en uw).
 
-## Dynamische domeininstellingen en SEO
+## Huisstijl
+- Kleuren: Deep Petrol #103C40, Dark Petrol #092D30, Emerald #08785E (primair, hover #066149), Soft Mint #E6F3ED, Paper White #F8FAF7, Charcoal #172C30, Secondary Text #526568, Border #DCE6E2.
+- Typografie: Source Serif 4 (headings, font-serif), Inter (body, font-sans).
+- Designtokens in tailwind.config.mjs en src/styles/globals.css (doc-sheet, doc-number, eyebrow, print-stijlen).
+- Logo en favicon: document + waterdruppel beeldmerk (Logo.astro, public/favicon.svg), varianten voor lichte/donkere achtergronden.
+- OG-social preview: public/images/og-preview.svg.
 
-- Dynamische canonical-generator in `Layout.astro`:
-  `const canonical = new URL(Astro.url.pathname, Astro.site || Astro.url).href;`
-  Iedere pagina krijgt een self-referencing canonical met het productiedomein.
-- Open Graph URL, og:image en Twitter Card image worden afgeleid van `company.domain` (uit siteConfig).
-- Schema.org LocalBusiness (@id, url, image), BreadcrumbList-URL's en BlogPosting-URL's gebruiken het domein uit de centrale configuratie.
-- Sitemap: `src/pages/sitemap.xml.ts` bouwt alle URL's vanuit `company.domain` (uit siteConfig).
-- Robots.txt: dynamisch via `src/pages/robots.txt.ts`, verwijst naar `${siteConfig.domain}/sitemap.xml`. Er is geen statisch `public/robots.txt` meer — slechts één actieve bron.
-- Geen historische domeinverwijzingen (lekkage-rapport-rotterdam.nl) meer in de codebase; gecontreld tijdens build.
+## Centrale configuratie
+- `src/config/site.mjs`: domain, clientId, companyName, publicEmail, portalUrl(s).
+- `src/lib/data.ts`: company, services (= 5 rapportdoelgroepen), locations (15 plaatsen), benefits, insuranceNote. Alle componenten importeren vanuit hier.
 
-## Centrale dashboardbestemming en leadherkenning
+## Routes / informatiearchitectuur
+- `/` homepage: hero met rapportintake, rapportonderdelen (interactief), voor wie, werkwijze-tijdlijn, onderzoeksmethoden (FLUKE TiS55+), kosten (€395,- excl. btw), verzekering, voorbereidingschecklist (interactief, afdrukbaar), werkgebied, FAQ (10 items + FAQPage schema), kennisbank, afsluitende CTA.
+- `/voorbeeldrapport`: interactieve rapportviewer met 8 genummerde secties, fictieve situatie (vochtplek plafond onder badkamer), inhoudsopgave, meettabellen, printweergave, aanduiding "Fictief voorbeeld – uitsluitend ter illustratie".
+- `/werkwijze`, `/kosten`, `/werkgebied` (centrale regionale pagina met alle 15 plaatsen), `/over-ons`, `/contact`, `/blog`, `/review`, `/privacy`, `/algemene-voorwaarden`.
+- `/diensten/[slug]`: 5 doelgroepenpagina's gegenereerd uit `reportAudiences` met content uit `src/lib/content/services/index.ts` (unieke content per doelgroep: praktijksituatie, methoden, checklist, rapportonderdelen, FAQ's, voorgeselecteerde rapportintake).
+- Geen `/locaties/[slug]` meer: regionale content gebundeld op `/werkgebied`.
 
-- Alle aanvraagtypen (intake, whatsapp, contact, contact_bericht) worden ingediend via `sendLead()` in `src/lib/lead.ts` naar de bestaande Cloudflare Worker (`company.webhook`).
-- Centrale dashboardbestemming: https://lekdetectie.leadswebdashagency.nl/api/leads (portalUrl en portalUrls).
-- Iedere payload bevat `bron_site: window.location.hostname` en `site_domain: window.location.hostname`, zodat iedere lead in het dashboard herleidbaar is naar het oorspronkelijke domein.
-- `source_url: window.location.href` blijft behouden voor de exacte pagina.
+## Rapportintake (LeadForm.astro)
+- 4 stappen: Doel van het rapport (6 antwoordkaarten, auto-advance) → Huidige situatie (toelichting bij bekende bron) → Schadelocatie (extra veld bij "Andere locatie") → Contactgegevens (naam, telefoon, postcode, woonplaats, straat+huisnummer, optioneel e-mail + omschrijving + foto, privacy).
+- Doelgroepvoorselectie via `preselect` prop op dienstenpagina's (zichtbaar wijzigbaar via terugknop).
+- leadType: `intake`. Antwoorden in `answers` met labels: Doel van het rapport, Huidige situatie, Schadelocatie, Aanvullende toelichting.
+- Succesweergave met overzicht van de drie keuzes, WhatsApp-bevestiging (data-wa-direct), bellen en nieuwe aanvraag.
 
-## E-mailnotificaties
+## Leadverwerking (src/lib/lead.ts)
+- Gedeelde `sendLead()`-functie, één Worker-POST per aanvraagpoging met dezelfde lead_id bij retry binnen dezelfde aanvraag.
+- Vaste payloadvelden: lead_id, submitted_at, lead_type, client_id, bedrijfsnaam, ontvanger_email (leeg), email_notifications_enabled (false), telegram_chat_id, portal_url, portal_urls, bron_site, site_domain, source_url, antwoorden, fotos, fax_number (honeypot).
+- bron_site / site_domain: window.location.hostname; source_url: window.location.href.
+- Contactopslag via src/lib/contact-storage.ts, fotocompressie via src/lib/photo.ts (canvas, max 1200px, JPEG 0.75).
 
-- E-mailnotificaties zijn uitgeschakeld voor deze website:
-  - `company.leadEmail: ''`
-  - Payloadveld `email_notifications_enabled: false`
-  - Payloadveld `ontvanger_email: ''` (via leadEmail)
-- Telegram-notificatie en dashboardregistratie blijven actief (bestaande Cloudflare Worker-integratie).
+## Contactcomponenten
+- ContactMessageModal: titel "Stuur ons een bericht", velden naam/telefoon/bericht, CTA "Bericht versturen", leadType `contact_bericht`. Geopend via `[data-contact-message]`.
+- WhatsAppModal: intercept `a[href*="wa.me"]` en `.btn-whatsapp` (behalve data-wa-direct), leadType `whatsapp`. Standaard WhatsApp-tekst: "Goedendag, ik wil graag meer informatie over een lekkagerapport en de mogelijkheden voor onderzoek op locatie."
+- MobileCallBar en ChatWidget in de nieuwe huisstijl.
 
-## Interne berichtensysteem (ContactMessageModal)
+## SEO
+- Homepage: title "Lekkagerapport Rotterdam | Onderzoek & Rapportage", primair zoekwoord "Lekkagerapport Rotterdam".
+- Unieke title, description, keywords en self-referencing canonical per pagina (dynamisch via Astro.url).
+- Structured data: LocalBusiness + FAQPage op homepage, voorbeeldrapport en dienstenpagina's; Service op dienstenpagina's; BlogPosting + BreadcrumbList op blogartikelen.
+- Dynamische sitemap.xml (alle statische routes, 5 dienstenpagina's, blogartikelen) en robots.txt vanuit siteConfig.domain.
 
-- Herbruikbare component: `src/components/ContactMessageModal.astro`, globaal gemonteerd in `Layout.astro` (naast WhatsAppModal).
-- Alle publieke e-mailcontactmomenten (header, footer, contactpagina) zijn knoppen met `data-contact-message="true"` die de popup openen in plaats van een mailto-link.
-- Zichtbaar contactadres in de UI: info@lekkage-opsporen-rotterdam.nl, gepresenteerd als "Stuur een bericht via onze website".
-- Primaire CTA-label: "Stuur een bericht".
-- Formulier: naam (verplicht, autocomplete name), telefoon (verplicht, NL-validatie via isValidDutchPhone), bericht (verplichte textarea, 4 regels).
-- leadType: `contact_bericht`; fields: naam, telefoon, omschrijving; answers: Contactmethode = 'Bericht via website', Gewenste opvolging = 'Telefonisch contact'; photos: [].
-- Prefill van naam en telefoon via bestaande `contact-storage.ts` (localStorage-key `lekkage-contact`).
-- Succesbeeld (alleen na geslaagde webhookresponse): groen geanimeerd vinkje, knoppen "Sluiten" en "Direct bellen" (company.phoneLink).
-- Foutafhandeling: gegevens blijven behouden, duidelijke foutmelding met telefoonnummer, dubbele verzending geblokkeerd via isSubmitting-state.
-- Toegankelijkheid: focus trap, Escape-sluiting, achtergrondklik sluit, body-scroll geblokkeerd tijdens gebruik, prefers-reduced-motion gerespecteerd.
-
-## Behouden architectuur
-
-- Interactieve woningconfigurator met alle hotspots, leadformulierstappen, WhatsApp-popup en berichtopbouw, spoedfunctionaliteit, telefoonknoppen, fotouploads met client-side compressie.
-- Alle 24 diensten, 15 locaties en de blogarchitectuur blijven ongewijzigd; build levert 47 pagina's.
-- Cloudflare Worker-endpoint en Telegram-configuratie ongewijzigd.
+## Kennisbank
+- 3 artikelen in src/content/blog: fotos-waterschade-vastleggen, vochtmeting-lekkagerapport-uitleg, voorlopige-conclusie-lekonderzoek.
+- Categorieën: Schaderapportage, Verzekering, Onderzoeksmethoden, VvE en vastgoed, Praktische voorbereiding.
+- Content Collection met schema: title, seoTitle, description, category, pubDate, heroImage, heroAlt. Nieuwe .md-bestanden worden automatisch /blog/[slug], /blog, /blog.json en sitemap.xml.
