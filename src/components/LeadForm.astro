@@ -574,7 +574,7 @@ const labelClass = 'text-sm font-semibold text-ink';
 
 <script>
   import { company } from '@/lib/data';
-  import { isValidDutchPhone, isValidPostcode, isValidEmail, sendLead } from '@/lib/lead';
+  import { isValidDutchPhone, isValidPostcode, isValidEmail, sendLead, generateLeadId } from '@/lib/lead';
   import { readStoredContact, writeStoredContact } from '@/lib/contact-storage';
   import { compressPhoto, MAX_UPLOAD_BYTES } from '@/lib/photo';
 
@@ -596,6 +596,7 @@ const labelClass = 'text-sm font-semibold text-ink';
     const initialPreselect = root.dataset.preselect ?? '';
     let usePreselect = Boolean(initialPreselect);
     let order: string[] = [];
+    let intakeId: string | undefined;
     const answers: Record<string, string> = {};
 
     const applyOrder = () => {
@@ -739,7 +740,9 @@ const labelClass = 'text-sm font-semibold text-ink';
         '',
         'Graag bespreek ik de mogelijkheden.',
       ];
-      return `${company.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+      const url = new URL(company.whatsapp);
+      url.searchParams.set('text', lines.join('\n'));
+      return url.href;
     };
 
     const fillSummaryList = (container: HTMLElement | null) => {
@@ -854,6 +857,7 @@ const labelClass = 'text-sm font-semibold text-ink';
     };
 
     const resetForm = () => {
+      intakeId = undefined;
       form?.reset();
       prefillContact();
       clearPhoto();
@@ -1003,6 +1007,7 @@ const labelClass = 'text-sm font-semibold text-ink';
       try {
         await sendLead({
           leadType: 'intake',
+          leadId: (intakeId ??= generateLeadId()),
           fields: {
             naam,
             telefoon,

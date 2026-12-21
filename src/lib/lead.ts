@@ -14,16 +14,9 @@ export function generateLeadId(prefix = 'lead'): string {
   return `${prefix}_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
 }
 
-let sessionLeadId: string | null = null;
-
-function getOrCreateLeadId(): string {
-  if (!sessionLeadId) sessionLeadId = generateLeadId();
-  return sessionLeadId;
-}
-
 export async function sendLead({ leadType, fields, answers = {}, photos = [], leadId }: SendLeadInput): Promise<void> {
   const payload = {
-    lead_id: leadId ?? getOrCreateLeadId(),
+    lead_id: leadId ?? generateLeadId(),
     submitted_at: new Date().toISOString(),
     lead_type: leadType,
     client_id: company.clientId,
@@ -44,6 +37,7 @@ export async function sendLead({ leadType, fields, answers = {}, photos = [], le
 
   const response = await fetch(company.webhook, {
     method: 'POST',
+    signal: leadType === 'whatsapp' && typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(15000) : undefined,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });

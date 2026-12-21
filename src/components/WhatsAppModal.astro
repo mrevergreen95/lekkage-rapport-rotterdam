@@ -63,11 +63,15 @@
   const form = modal?.querySelector<HTMLFormElement>('[data-wa-form]');
   const errorText = modal?.querySelector<HTMLElement>('[data-wa-error]');
   const closeButton = modal?.querySelector<HTMLButtonElement>('[data-wa-close]');
-  let pendingWhatsAppUrl = company.whatsapp;
+  let pendingWhatsAppUrl: string = company.whatsapp;
   let activeLeadId: string | null = null;
 
+  const submitButton = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  let busy = false;
+  let previousContact = '';
+
   const openModal = (whatsAppUrl: string) => {
-    if (!modal || !form) return;
+    if (!modal || !form || busy) return;
     pendingWhatsAppUrl = whatsAppUrl;
     const stored = readStoredContact();
     const nameInput = form.elements.namedItem('naam') as HTMLInputElement;
@@ -81,6 +85,7 @@
   };
 
   const closeModal = () => {
+    if (busy) return;
     modal?.classList.add('hidden');
     modal?.classList.remove('flex');
   };
@@ -102,32 +107,50 @@
     if (event.key === 'Escape') closeModal();
   });
 
-  form?.addEventListener('submit', (event) => {
+  form?.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (busy) return;
     const naam = (form.elements.namedItem('naam') as HTMLInputElement).value.trim();
     const telefoon = (form.elements.namedItem('telefoon') as HTMLInputElement).value.trim();
     const isValidMobile = /^(\+316|06)\d{8}$/.test(telefoon.replace(/[\s-]/g, ''));
 
     if (!naam || !isValidDutchPhone(telefoon) || !isValidMobile) {
+      if (errorText) errorText.textContent = 'Vul uw naam en een geldig 06-nummer in.';
       errorText?.classList.remove('hidden');
       return;
     }
 
+    const contact = JSON.stringify([naam, telefoon]);
+    if (!activeLeadId || previousContact !== contact) activeLeadId = generateLeadId('wa');
+    previousContact = contact;
+    busy = true;
+    errorText?.classList.add('hidden');
+    if (submitButton) submitButton.disabled = true;
+    try {
+      await sendLead({
+        leadType: 'whatsapp',
+        leadId: activeLeadId,
+        fields: {
+          naam,
+          telefoon,
+          telefoonnummer: telefoon,
+          omschrijving: `WhatsApp contact aangevraagd vanaf pagina: ${window.location.pathname}`,
+        },
+      });
+    } catch {
+      if (errorText) {
+        errorText.textContent = `Verzending niet bevestigd. Probeer opnieuw of bel ${company.phone}.`;
+        errorText.classList.remove('hidden');
+      }
+      return;
+    } finally {
+      busy = false;
+      if (submitButton) submitButton.disabled = false;
+    }
+    activeLeadId = null;
+    previousContact = '';
     writeStoredContact({ naam, telefoon });
-
-    if (!activeLeadId) activeLeadId = generateLeadId('wa');
-    sendLead({
-      leadType: 'whatsapp',
-      leadId: activeLeadId,
-      fields: {
-        naam,
-        telefoon,
-        telefoonnummer: telefoon,
-        omschrijving: `WhatsApp contact geopend vanaf pagina: ${window.location.pathname}`,
-      },
-    }).catch(() => undefined);
-
-    window.open(pendingWhatsAppUrl, '_blank', 'noopener');
     closeModal();
+    window.location.assign(pendingWhatsAppUrl);
   });
 </script>
