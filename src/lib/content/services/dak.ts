@@ -4,43 +4,60 @@ export const dakContent: Record<string, PageContent> = {
   daklekkages: {
     sections: [
       {
-        title: 'Waarom daklekkages vaak lastig te vinden zijn',
+        title: 'Het plafond lekt, maar het dak is niet altijd de schuldige',
         paragraphs: [
-          'Een druppelend plafond of een natte zolder vraagt om snelle actie. Maar het water dat u ziet, is zelden direct onder het lek. Regenwater loopt langs balken, isolatie en leidingen naar beneden en komt pas verderop tevoorschijn. Daardoor lijkt de bron soms in een hoek van het huis te liggen, terwijl het lek op het dak zelf zit.',
-          'Veelvoorkomende oorzaken zijn losse of gescheurde dakbedekking, beschadigde dakpannen of leien, verweerde nokken en goten, en lekkende doorvoeren zoals schoorstenen, ventilatiepijpen en dakramen. Elke aansluiting is een potentieel zwak punt.',
+          'Water dat door het plafond druppelt, heeft een achterliggende route die vaak verder reikt dan de dakpan boven die kamer. Regen volgt dakbeschot, isolatie en balken, slaat over op een leiding door de zolder of verdwijnt in een spouw om pas op een andere plek terug te keren. Het druppelpunt en het instroompunt kunnen meters uit elkaar liggen.',
+          'Daarom starten wij nooit bij het plafond, maar bij de vraag waar het water de constructie kan binnengaan. Die vraag stellen aan het plafond alleen leidt tot herstel op de verkeerde plek, en tot een vlek die na de eerstvolgende regenbui terugkeert.',
         ],
       },
       {
-        title: 'Zo traceren wij het lek op het dak en in het pand',
+        title: 'Van dakvlak naar plafond: één doorlopend onderzoek',
         paragraphs: [
-          'We werken van buiten naar binnen en van boven naar beneden. Eerst bepalen we de vermoedelijke instroomplekken op het dak. Daarna controleren we de route die het water in het pand heeft afgelegd, met vochtmetingen en een infraroodbeeld van zolder en plafonds. Zo krijgen we een compleet beeld zonder onnodig dak- of plafondwerk.',
+          'Ons dakonderzoek volgt de waterweg in twee richtingen. Van buiten: controle van dakbedekking, nokken, beschoten aansluitingen, doorvoeren van schoorsteen en ventilatie, en de goten. Van binnen: thermografie van het plafond en de zoldervloer met de FLUKE TiS55+, plus vochtmetingen in balken, isolatie en beschot.',
+          'Wanneer beide sporen naar dezelfde zone wijzen, is het instroompunt gelokaliseerd. Bij twijfel tussen dak en installatie beslist een gerichte test: een regensimulatie op een afgebakend dakgedeelte, of een drukproef op de leidingen die door de zolder lopen. Dat onderscheid staat in het rapport, met de meetwaarden erbij.',
         ],
         bullets: [
-          'Infraroodbeelden van het dakvlak en de zolder',
-          'Vochtmeting van balken, isolatie en plafonds',
-          'Controle van doorvoeren, nokken en goten',
-          'Route-analyse van het water door de constructie',
+          'Buitenscan van dakbedekking, nokken, goten en doorvoeren',
+          'Thermografie van plafond, zoldervloer en dakbeschot',
+          'Vochtmeting in balken, isolatie en plafondconstructie',
+          'Onderscheid tussen regeninstroom en installatielekkage',
         ],
       },
       {
-        title: 'Snel en duidelijk advies',
+        title: 'Wat de bevindingen betekenen voor dakherstel',
         paragraphs: [
-          'Bij een actief lek adviseren wij om emmers en een afdekzeil klaar te zetten en waardevolle spullen te verplaatsen. Het rapport dat wij daarna opleveren, geeft u een duidelijk beeld van de bron en de herstelopties, en kan worden gebruikt bij uw verzekeraar.',
+          'Een dakdekker die met ons rapport komt, weet op welke zone hij moet werken. Dat verandert de opdracht: geen volledige dakvernieuwing "om zeker te zijn", maar gericht herstel van het aangeduide deel. Andersom beschermt het rapport u ook tegen te lichte herstellen: als de meetwaarden wijzen op meerdere instroompunten, staat dat erin.',
+          'Bij schade door storm of water is het rapport de feitelijke onderbouwing voor de schademelding. Of uw verzekeraar de gevolgschade vergoedt en onder welke voorwaarden, beoordeelt de verzekeraar aan de hand van uw polis.',
+        ],
+      },
+      {
+        title: 'Praktijksituatie: drie winters, drie loodgieters',
+        paragraphs: [
+          'Een zolderkamer lekte drie winters achter elkaar; twee dakreparaties boden geen uitkomst. Ons onderzoek toonde aan dat het water niet door de dakbedekking binnenkwam, maar via een niet-afgedichte kabeldoorvoering naast de schoorsteen, en langs de onderkant van het dakbeschot naar de kamer eronder liep.',
+          'Eén afdichting op de doorvoering beëindigde het probleem. Dit voorbeeld illustreert de aanpak; elk dak en elke lekkage vraagt een eigen onderzoek.',
         ],
       },
     ],
     faqs: [
       {
-        question: 'Kan ik zelf op het dak kijken naar het lek?',
-        answer: 'Dat wordt afgeraden zonder de juiste veiligheidsuitrusting. Een meting vanaf het dak en in het pand is veiliger en geeft vaak meer informatie.',
+        question: 'Kan het lek in de zolderinstallatie zitten in plaats van op het dak?',
+        answer: 'Ja, en dat is een veelgemaakte vergissing. Leidingen en afvoeren die door de zolder lopen veroorzaken hetzelfde plafondbeeld als een dakek. Ons onderzoek test beide sporen, zodat het rapport het juiste herstel onderbouwt.',
       },
       {
-        question: 'Waarom druppelt het water op een andere plek dan het lek?',
-        answer: 'Water volgt de constructie. Het loopt langs balken en leidingen en komt pas verderop naar beneden. De zichtbare vlek is daardoor niet altijd de bron.',
+        question: 'Lekt het alleen bij hevige regen of ook bij motregen?',
+        answer: 'Dat verschil is diagnostisch waardevol. Lekkage die alleen bij wind en zware buien optreedt wijst vaak naar een aansluiting aan de windzijde; continue lekkage wijst meer naar een doorvoer of installatie. Vermeld dat patroon in de intake, want het stuurt het onderzoek.',
       },
       {
-        question: 'Moet ik het dak direct laten repareren?',
-        answer: 'Het is verstandig eerst de bron vast te stellen. Met een rapport weet een dakdekker precies waar hij moet werken, wat kosten bespaart.',
+        question: 'Mag ik mijn zolder isoleren voordat het lek is verholpen?',
+        answer: 'Wacht daar liever mee. Nieuwe isolatie bedekt de sporen die het onderzoek nodig heeft en kan vocht vasthouden bij het lek. Eerst de bron vaststellen en verhelpen, dan isoleren.',
+      },
+      {
+        question: 'Hoe snel kunnen jullie bij een actieve daklekkage komen?',
+        answer: 'Wij streven naar een spoedbezoek, vaak binnen 24 uur. Zet ondertussen een opvangbak neer, dek waar mogelijk af en verplaats waardevolle spullen. Sluit nooit zelf iets af dat de dakconstructie aantast.',
+      },
+      {
+        question: 'Gebruiken jullie ook een regensimulatie?',
+        answer: 'Waar dat onderscheid nodig is, ja. Door een afgebakend dakgedeelte gecontroleerd te beproeven, valt aan te tonen of daar de instroom zit. De uitslag en de beperkingen van de methode leggen wij vast in het rapport.',
       },
     ],
   },
@@ -48,43 +65,60 @@ export const dakContent: Record<string, PageContent> = {
   'daken-glaskoepels': {
     sections: [
       {
-        title: 'Glaskoepels en platte daken: waar het misgaat',
+        title: 'Koepels lekken op de randen, niet in het glas',
         paragraphs: [
-          'Glaskoepels en platte daken lekken vaak niet door het glas of het membraan zelf, maar door de naden en aansluitingen. Denk aan de afdichting tussen koepel en opstand, de hoeken van het dakvlak en de doorvoeren van kabels en afvoeren. Door temperatuurverschillen zetten materialen uit en krimpen ze, waardoor kleine openingen ontstaan.',
-          'Een glaskoepel die lekt, geeft vaak pas schade wanneer het water al in de isolatie zit. Daarom is het belangrijk om vroeg te meten, ook als de schade nog beperkt lijkt.',
+          'Een glaskoepel zelf is zelden het probleem: gehard glas laat geen water door. De kwetsbare zone zit eromheen, in de aansluiting van glas op aluminium of kunststof profiel, in de hoeken van de opstand en op de overgang naar het dakvlak. Daar werken zon, vorst en temperatuurschommelingen dagelijks op afdichtingen en kitten.',
+          'Het typische beeld van een koepellek: water dat niet tijdens de bui valt, maar uren later, en vaak op de plek waar de opstand het dakvlak raakt. Wie dan alleen de kit rond het glas vernieuwt, behandelt het symptoom van een aansluiting die elders faalt.',
         ],
       },
       {
-        title: 'Inspectie van de constructie',
+        title: 'Aansluitzone voor aansluitzone in kaart gebracht',
         paragraphs: [
-          'Wij inspecteren de constructie rondom de koepel en het platte dak met vochtmeting en infrarood. Het infraroodbeeld laat zien waar het vocht zich ophoopt, en de vochtmeting bevestigt of het lek actief is. Zo tonen we de exacte locatie van het lek in plaats van een vermoeden.',
+          'Wij inspecteren de koepel systematisch: profielaansluitingen, hoekverbindingen, de overgang naar de opstand en de dakdoorvoering. Thermografie maakt zichtbaar waar vocht zich achter de afdichting ophoopt; vochtmetingen in de dakconstructie rondom bevestigen hoe ver het reikt.',
+          'Bij twijfel tussen condensatie en instroom volgt een gerichte beproeving van de betreffende zone. Het onderscheid is essentieel: condensatie vraagt om ventilatie en verwarmingsgedrag, instroom om afdichtingsherstel. Het rapport benoemt expliciet welke van de twee de metingen ondersteunen.',
         ],
         bullets: [
-          'Infraroodinspectie van het volledige dakvlak',
-          'Vochtmeting rond de koepel en opstanden',
-          'Controle van naden en aansluitingen',
-          'Locatie van het lek aangewezen met foto-onderbouwing',
+          'Zonegewijs onderzoek van profielen, hoeken en opstandaansluitingen',
+          'Thermografie van koepelomgeving en onderliggende dakconstructie',
+          'Vochtmeting in beschot en isolatie rondom de doorvoering',
+          'Onderscheid tussen instroom en condensatievorming',
         ],
       },
       {
-        title: 'Wat u daarna kunt doen',
+        title: 'Van bevinding naar gerichte afdichtingsopdracht',
         paragraphs: [
-          'Met het rapport weet u welke naden of aansluitingen aandacht nodig hebben. Een dakdekker kan dan gericht werken, zonder het hele dak te vervangen. Het rapport is ook bruikbaar voor uw verzekeraar.',
+          'Het rapport beschrijft per zone wat is gemeten en wat daaruit volgt. Vaak volstaat vernieuwing van één aansluiting of het vervangen van een verouderd profielstuk; soms wijst het beeld naar de dakdoorvoering in plaats van de koepel. Die nuance bepaalt of u een dag werk of een volledige vervanging betaalt.',
+          'Voor de schadeafhandeling levert het rapport het schadebeeld met foto\'s en meetwaarden. De beoordeling door uw verzekeraar, en of het onderzoek zelf binnen de dekking valt, hangt af van uw polisvoorwaarden.',
+        ],
+      },
+      {
+        title: 'Praktijksituatie: de koepel die steeds opnieuw werd gekit',
+        paragraphs: [
+          'Boven een woonkamer met glaskoepel verschenen drie jaar achter elkaar vochtplekken. Twee keer was de glasrand opnieuw gekit, telkens met tijdelijk resultaat. Onze thermografie wees een vochtige zone aan onder de hoekverbinding van de opstand, ver van het glas; de vochtmeting bevestigde de doorvoering als instroompunt.',
+          'Herstel van die hoekverbinding bracht de oplossing, niet het glas. Dit scenario is als voorbeeld bedoeld; elke koepelsituatie vraagt een eigen beoordeling.',
         ],
       },
     ],
     faqs: [
       {
-        question: 'Lekt mijn glaskoepel altijd bij regen?',
-        answer: 'Niet altijd. Soms treedt een lek alleen op bij harde wind of bij een specifieke windrichting. Een meting onder verschillende omstandigheden geeft een compleet beeld.',
+        question: 'Lekt mijn koepel alleen in de herfst en winter. Waarom?',
+        answer: 'Koude en vochtige seizoenen maken twee dingen zichtbaar: achterstallige instroom die in droge periodes onopgemerkt blijft, en condensvorming door temperatuurverschil. Het onderzoek onderscheidt beide, want de oplossingen zijn volkomen verschillend.',
       },
       {
-        question: 'Moet de hele koepel worden vervangen?',
-        answer: 'Meestal niet. Vaak is alleen de afdichting van een naad of aansluiting aan vervanging toe. Het rapport laat zien of de koepel zelf het probleem is.',
+        question: 'Moet de hele koepel vervangen worden?',
+        answer: 'Zelden. Meestal is het probleem te lokaliseren naar een aansluiting, hoekverbinding of doorvoering. Het rapport laat zien welk onderdeel faalt, zodat u geen volledige vervanging betaalt voor een locaal herstel.',
       },
       {
-        question: 'Hoe onderscheiden jullie condensatie van een lek?',
-        answer: 'Condensatie geeft vaak een vochtpatroon dat samenhangt met temperatuur en ventilatie. Met vochtmeting en een infraroodbeeld onderscheiden wij dit van een echte instroming.',
+        question: 'Kunnen jullie zien of het vocht al in de dakisolatie zit?',
+        answer: 'Ja, met thermografie en vochtmeting in de constructie bepalen wij de reikwijdte van het vocht. Dat is relevant voor het herstel: geïsoleerd en nat isolatiemateriaal moet vaak vervangen worden, en dat wil je weten vóór het afdichtingswerk, niet erna.',
+      },
+      {
+        question: 'Is het onderzoek ook uitvoerbaar bij een koepel boven een hoge verdieping?',
+        answer: 'In de meeste gevallen wel; wij werken waar mogelijk met niet-destructieve metingen vanuit het interieur en met toegankelijke buitenzones. De haalbaarheid wordt vooraf in de intake beoordeeld op basis van de situatie ter plaatse.',
+      },
+      {
+        question: 'Helpt het rapport ook bij de VvE als de koepel gemeenschappelijk is?',
+        answer: 'Ja. Het rapport legt objectief vast waar de instroom zit en welke delen betrokken zijn. Voor een VvE-besluit over gemeenschappelijke onderdelen is dat een feitelijk uitgangspunt. Hoe eventuele schade wordt verhaald, beoordeelt de verzekeraar volgens de polisvoorwaarden.',
       },
     ],
   },
@@ -92,43 +126,60 @@ export const dakContent: Record<string, PageContent> = {
   'bitumen-dakinspectie': {
     sections: [
       {
-        title: 'Hoe bitumen daken verouderen',
+        title: 'Bitumen veroudert onzichtbaar, tot het lekt',
         paragraphs: [
-          'Bitumen daken worden door zon, vorst en regen geleidelijk brozer. Na verloop van jaren ontstaan scheuren, blaasjes en loszittende naden. Vooral op plekken waar het water blijft staan of waar de bedekking is beschadigd, kan het vocht in de dakconstructie komen zonder dat dat meteen zichtbaar is.',
-          'Een bitumen dak kan ook lekken op de overgangen naar opstanden, dakranden en doorvoeren. Juist deze plekken zijn bij een gerichte inspectie goed te beoordelen.',
+          'Bitumineuze dakbedekking verliest geleidelijk zijn eigenschappen: de bindmiddelen harden uit, de top-laag broost en op belaste zones ontstaan blaasjes, scheuren en uitgelopen naden. Die veroudering is van buitenaf moeilijk af te lezen, want de top kan er redelijk uitzien terwijl de onderliggende lagen al vocht bevatten.',
+          'De kwetsbare plekken zijn voorspelbaar: opstanden, dakranden, doorvoeren en zones waar water blijft staan. Een inspectie die zich alleen op de zichtbare top richt, mist precies de schade die onder dat oppervlak zit.',
         ],
       },
       {
-        title: 'Een gerichte inspectie',
+        title: 'Toestand van het membraan en het vocht eronder',
         paragraphs: [
-          'Bij een bitumen dakinspectie kijken wij naar de toestand van het membraan, de naden en de aansluitingen. Met infraroodbeelden en vochtmeting onder de bedekking zien we waar het water de constructie is ingegaan. Zo weet u of een lokale reparatie volstaat of dat het dak als geheel aan vervanging toe is.',
+          'Ons onderzoek heeft twee lagen. Bovenop: beoordeling van het membraan op scheurvorming, blaasvorming, naadkwaliteit en de kwaliteit van de aansluitingen op opstanden en randen. Daaronder: thermografie van het dakvlak en vochtmetingen in de isolatie om te bepalen waar en hoe ver vocht het dakpakket is binnengedrongen.',
+          'Die combinatie onderscheidt een lokaal herstel van een dakpakket dat aan vervanging toe is. Dat is precies de beslissing die u moet nemen, en zonder metingen is het een gok tussen te vroeg vervangen en te laat repareren.',
         ],
         bullets: [
-          'Beoordeling van scheuren, blaasjes en loszittende naden',
-          'Infraroodinspectie van het volledige dakvlak',
-          'Vochtmeting in de isolatie onder de bedekking',
-          'Controle van opstanden, randen en doorvoeren',
+          'Beoordeling van scheuren, blaasjes en naadkwaliteit',
+          'Thermografisch dakvlakonderzoek van het volledige oppervlak',
+          'Vochtmeting in de isolatielaag onder de bedekking',
+          'Zoneoverzicht van herstelbare en te vervangen dakgedeelten',
         ],
       },
       {
-        title: 'Advies over de vervolgstap',
+        title: 'Van inspectierapport naar onderbouwde dakbeslissing',
         paragraphs: [
-          'Na de inspectie ontvangt u een rapport met de staat van het dak, de locaties van het vocht en een advies. Dit geeft u houvast bij het kiezen tussen herstel, gedeeltelijke vervanging of een volledige nieuwe dakbedekking.',
+          'Het rapport deelt het dak op in zones: wat herstelbaar is, wat bewaakt moet worden en wat aan vervanging toe is, telkens met de meetwaarden die dat onderbouwen. Voor een dakdekker is dat een concrete opdracht; voor u is het een onderbouwing van de investering.',
+          'Bij storm- of waterschade geldt het rapport bovendien als feitelijke vastlegging van de toestand. De beoordeling van een schademelding, en of het onderzoek vergoed wordt, ligt bij uw verzekeraar en hangt af van de polisvoorwaarden.',
+        ],
+      },
+      {
+        title: 'Praktijksituatie: de vlek onder de airco-opstelling',
+        paragraphs: [
+          'Op een bedrijfsdak met bitumenbedekking verschenen vochtplekken in het plafond precies onder de airco-installatie. De vermoedelijke oorzaak was lekkage van de airco. Ons thermografisch onderzoek wees een vochtige isolatiezone aan die van de opstand bij de aircodoorvoering uit liep; de vochtmeting bevestigde het verloop.',
+          'Het herstel betrof de opstandaansluiting, niet de airco. Dit is een illustratief voorbeeld: elke dakinspectie levert een eigen zoneindeling op.',
         ],
       },
     ],
     faqs: [
       {
-        question: 'Hoe oud mag een bitumen dak zijn voordat het lekt?',
-        answer: 'Dat verschilt sterk per dak, onderhoud en blootstelling. Leeftijd alleen zegt weinig. De staat van het membraan en de aansluitingen is bepalend.',
+        question: 'Kan ik de staat van mijn bitumendak zelf beoordelen?',
+        answer: 'De zichtbare top zegt weinig over het vocht eronder. Zonder thermografie en vochtmeting ziet u alleen de schade die al aan het oppervlak zit. Een inspectie zoals wij die uitvoeren maakt de onzichtbare veroudering in kaart.',
       },
       {
-        question: 'Kan een bitumen dak worden gerepareerd?',
-        answer: 'Vaak wel, mits de schade lokaal is. Bij wijdverspreide veroudering is vervanging doorgaans verstandiger. Het rapport helpt bij die keuze.',
+        question: 'Hoe oud mag een bitumendak zijn voordat vervanging nodig is?',
+        answer: 'Leeftijd alleen is geen maatstaf; onderhoud, belasting en uitvoering bepalen de toestand. Ons rapport deelt het dak in zones met de meetwaarden erbij, zodat de beslissing tussen herstel en vervanging op feiten rust in plaats van op leeftijd.',
       },
       {
-        question: 'Is een inspectie ook zinvol zonder zichtbare lekkage?',
-        answer: 'Ja. Een inspectie kan verborgen vocht vroeg signaleren, zodat u voorkomt dat schade zich in de constructie ontwikkelt.',
+        question: 'Is inspectie zinvol als het dak nog niet lekt?',
+        answer: 'Vaak juist dan. Verborgen vocht in de isolatie verlaagt de werking van het dak en kan structurele schade aanrichten vóórdat het plafond het laat zien. Vroeg in kaart brengen houdt het herstel beperkt tot de zones die het nodig hebben.',
+      },
+      {
+        question: 'Onderzoeken jullie ook daken met meerdere overlagen?',
+        answer: 'Ja, en dat is relevant: overlagen maken de vochtsituatie complexer en thermografie daarom waardevoller. Het rapport benoemt de beperkingen van de methode bij die specifieke opbouw, zodat u weet wat vaststaat en wat niet.',
+      },
+      {
+        question: 'Kan het rapport gebruikt worden bij de keuze tussen twee dakdekkers?',
+        answer: 'Dat is een van de meest praktische toepassingen. Met een zoneoverzicht en meetwaarden kunt u offertes vergelijken op inhoud: welke zones zijn nodig, en is de voorgestelde omvang daarop gebaseerd of op een vuistregel.',
       },
     ],
   },
@@ -136,43 +187,60 @@ export const dakContent: Record<string, PageContent> = {
   'pvc-dakinspectie': {
     sections: [
       {
-        title: 'Lekkages bij PVC-dakbedekking',
+        title: 'PVC faalt op de las, niet op het vlak',
         paragraphs: [
-          'PVC-dakbedekking is licht en duurzaam, maar de kwaliteit hangt sterk af van de lassen en de aansluitingen. Op lasnaden, bij doorvoeren en rond afvoeren kunnen kleine beschadigingen ontstaan die met het blote oog nauwelijks zichtbaar zijn. Water dringt dan langzaam de constructie binnen.',
-          'Ook mechanische beschadigingen, zoals van bezoekers of installatiewerk op het dak, kunnen het membraan doorboren. Die plekken geven vaak pas later vochtklachten in het pand.',
+          'PVC-dakbedekking is duurzaam als geheel, maar de kwaliteit hangt aan de lassen, de aansluitingen en de doorvoeren. Een lasnaad die niet volledig is uitgevoerd, of een doorvoering die na installatiewerk is verstoord, laat water toe dat onder het membraan weglekt en zich daar verspreidt.',
+          'Het kenmerk van PVC-lekkage is de verspreiding: het water loopt onder het membraan over dakbeschot en isolatie en verschijnt soms meters verderop aan het plafond. Het zichtbare schadebeeld zegt daarom weinig over de plek van de las die faalt.',
         ],
       },
       {
-        title: 'Controle van het membraan en de aansluitingen',
+        title: 'Onder het membraan kijken zonder het te openen',
         paragraphs: [
-          'Wij controleren het PVC-membraan op lassen, aansluitingen en doorvoeren. Met infraroodbeelden zien we of er vocht onder het membraan zit, ook wanneer de bovenkant er droog uitziet. Daarna bepalen we met vochtmeting of het vocht actief is en waar het zich bevindt.',
+          'Thermografie is hier een sterke methode: vocht onder het membraan verandert het warmtegedrag van het dakvlak en wordt daardoor zichtbaar als afwijkende zones. Wij leggen dat beeld vast en combineren het met vochtmetingen waar de constructie dat toelaat, en met een visuele beoordeling van lassen, aansluitingen en doorvoeren.',
+          'Bij twijfel over een specifieke las of doorvoering volgt een gerichte beproeving van die zone. Het rapport benoemt vervolgens welke zones vocht bevatten, welke lagen betrokken zijn en welke verbindingen als oorzaak in beeld zijn.',
         ],
         bullets: [
-          'Controle van lasnaden en overlappingen',
-          'Infraroodinspectie onder het membraan',
-          'Beoordeling van doorvoeren en afvoeren',
-          'Vochtmeting in de isolatie en het dakwerk',
+          'Thermografisch onderzoek van het volledige PVC-dakvlak',
+          'Visuele beoordeling van lassen, overlappingen en doorvoeren',
+          'Vochtmeting in dakbeschot en isolatie waar toegankelijk',
+          'Zone-indeling van vochtverspreiding onder het membraan',
         ],
       },
       {
-        title: 'Duidelijk rapport voor uw keuze',
+        title: 'Wat de bevindingen voor de vervolgstap betekenen',
         paragraphs: [
-          'Met het rapport weet u of een lokale reparatie van de lassen of aansluitingen voldoende is, of dat er meer aan de hand is. Dit voorkomt onnodige kosten en geeft de dakdekker een duidelijke opdracht.',
+          'Het rapport geeft de dakdekker een concrete opdracht: welke las of doorvoering hersteld moet worden, en hoe ver het vocht onder het membraan is gereikt. Dat laatste is belangrijk, want natte isolatie onder een dicht membraan blijft schade geven als alleen de las wordt vernieuwd.',
+          'Bij schade door installatiewerk of storm vormt het rapport de feitelijke vastlegging van de toestand vóór herstel. Hoe een verzekeraar die beoordeelt, en of het onderzoek binnen de dekking valt, hangt af van uw polisvoorwaarden.',
+        ],
+      },
+      {
+        title: 'Praktijksituatie: na het plaatsen van zonnepanelen',
+        paragraphs: [
+          'Maanden na de plaatsing van zonnepanelen verschenen vochtplekken in het kantoor eronder. De montagefirma wees naar de dakbedekking; de dakdekker naar de panelen. Onze thermografie toonde een vochtzone die exact begon bij een lege-standaard doorvoering, en de visuele controle vond een verstoorde las op die plek.',
+          'Gericht herstel van die doorvoering beëindigde de klacht. Dit voorbeeld dient als illustratie; elke daksituatie vraagt een eigen beoordeling.',
         ],
       },
     ],
     faqs: [
       {
-        question: 'Lekt PVC-dakbedekking vaak?',
-        answer: 'Goed uitgevoerd is PVC duurzaam. Lekkages ontstaan meestal bij lassen, aansluitingen of beschadigingen. Een inspectie vindt die zwakke plekken.',
+        question: 'Zie ik lekkage bij PVC van bovenaf?',
+        answer: 'Meestal niet. Het water loopt onder het membraan en komt pas aan het plafond tevoorschijn, vaak ver van de las. Thermografie maakt die onderliggende verspreiding zichtbaar zonder het membraan te openen.',
       },
       {
-        question: 'Zie ik een lek aan de bovenkant van het dak?',
-        answer: 'Vaak niet. Water kan zich onder het membraan verspreiden. Een infraroodinspectie laat zien wat van bovenaf niet zichtbaar is.',
+        question: 'Moet het membraan worden opengesneden voor het onderzoek?',
+        answer: 'Nee. Het onderzoek is niet-destructief; het membraan blijft intact. Alleen bij het uiteindelijke herstel werkt de dakdekker op de door het rapport aangeduide zone.',
       },
       {
-        question: 'Hoe vaak moet een PVC dak worden gecontroleerd?',
-        answer: 'Bij voorkeur periodiek, en altijd na zware weersomstandigheden of werkzaamheden op het dak. Vroeg signaleren voorkomt grotere schade.',
+        question: 'Hoe vaak verdient een PVC-dakinspectie zich terug?',
+        answer: 'Elke keer dat een inspectie een lokaal herstel mogelijk maakt waar anders een volledige vernieuwing werd voorgesteld, of andersom: elke keer dat vervanging van natte isolatie wordt voorkomen die achteraf toch nodig bleek. Beide kanten leveren geld op.',
+      },
+      {
+        question: 'Onderzoeken jullie ook daken met veel doorvoeren en installaties?',
+        answer: 'Ja, en dat is juist de situatie waarin zonegewijs meten zinvol is: elke doorvoering is een kandidaat-instroompunt. Het rapport benoemt per doorvoering wat de metingen laten zien.',
+      },
+      {
+        question: 'Kan het onderzoek ook in de winter worden uitgevoerd?',
+        answer: 'Ja. Thermografie vraagt om een voldoende temperatuurverschil tussen binnen en buiten; juist in het stookseizoen is dat aanwezig. Bij twijfel over de omstandigheden stellen wij het meetmoment daarop af.',
       },
     ],
   },
@@ -180,43 +248,60 @@ export const dakContent: Record<string, PageContent> = {
   'balkon-dakgoten': {
     sections: [
       {
-        title: 'Lekkende dakgoten en balkons',
+        title: 'Water dat over de rand gaat, kiest een eigen route',
         paragraphs: [
-          'Dakgoten en balkons worden dagelijks belast door regenwater, bladeren en vuil. Verstoppingen zorgen ervoor dat het water overloopt, en voegen en afdichtingen verweren na verloop van tijd. Het water komt dan niet alleen naar beneden langs de gevel, maar kan ook achter de goot of onder het balkon de constructie in trekken.',
-          'Vocht aan de gevel of een plafond eronder is daarom vaak het gevolg van een goot- of balkonlek, en niet van de gevel zelf.',
+          'Dakgoten en balkons verzamelen precies wat u liever kwijt bent: regenwater, bladeren, zand en vogelvuil. Raakt de afvoer verstopt of is de rand-afdichting verouderd, dan stroomt het water over de rand en langs de gevel naar beneden. Onderweg zoekt het kieren op: achter de gootaansluiting, langs de balkonvloer, door verweerde voegen.',
+          'Het schadebeeld onder aan die route, een vochtige gevelvoet of een plafondvlek op de begane grond, zegt daarom weinig over de plek waar het water begon. Dat is het klassieke misverstand bij dit type klacht: de gevel wordt behandeld terwijl de goot of het balkon de bron is.',
         ],
       },
       {
-        title: 'De route van het water achterhalen',
+        title: 'De waterweg van boven tot onder volgen',
         paragraphs: [
-          'Wij volgen de route van het water van de goot of het balkon naar de plek waar de schade zichtbaar is. Met vochtmeting en infrarood zien we of het water langs de gevel, achter de goot of via de balkonvloer naar binnen komt. Zo weet u of de goot, de afdichting of de constructie het probleem is.',
+          'Ons onderzoek volgt het water van boven naar beneden. Beoordeling van goot, afvoeren en aansluitingen; beproeving van de balkonvloer en de randafdichting; daarna thermografie en vochtmeting van de gevel en het plafond eronder om de route in de constructie te volgen.',
+          'Zo onderscheiden wij drie situaties die elk om ander herstel vragen: een afvoerprobleem waarbij reiniging en afvoerherstel volstaan, een randafdichting die vernieuwd moet worden, en water dat al in de constructie zit en daar bij het herstel moet worden meegenomen.',
         ],
         bullets: [
-          'Controle van goten, hemelwaterafvoeren en verbindingen',
-          'Vochtmeting van de gevel onder de balkonvloer',
-          'Infraroodbeeld van plafonds en wanden',
-          'Advies over reiniging, afdichting of vervanging',
+          'Beoordeling van goot, afvoeren en gootaansluitingen',
+          'Beproeving van balkonvloer, randafdichting en nalevering',
+          'Thermografie en vochtmeting van gevel en onderliggende plafond',
+          'Zone-overzicht van de gevolgde waterweg',
         ],
       },
       {
-        title: 'Herstel met het juiste advies',
+        title: 'Van bevinding naar blijvend herstel',
         paragraphs: [
-          'Met de bevindingen in het rapport kan een vakman gericht werken, bijvoorbeeld aan de afdichting van het balkon of de aansluiting van de goot. Dit voorkomt dat dezelfde vochtplek na herstel toch terugkomt.',
+          'Het rapport beschrijft waar de instroom zat, hoe ver het vocht in de constructie is gereikt en welk herstel daarbij hoort. Een vakman die daarmee aan de slag gaat, pakt de randafdichting én de natte zone aan, in plaats van alleen het zichtbare symptoom te behandelen.',
+          'Bij schade aan gevel of plafond kan het rapport als feitelijke onderbouwing dienen bij de schademelding. Of en hoe uw verzekeraar de schade vergoedt, hangt af van de polisvoorwaarden; de beoordeling ligt daar.',
+        ],
+      },
+      {
+        title: 'Praktijksituatie: het plafond van de serre',
+        paragraphs: [
+          'Onder een balkon boven een serre verscheen jaarlijks in de herfst een vochtplek. Twee keer was het stucwerk vernieuwd; telkens kwam de plek terug. Onze routeanalyse toonde dat het water niet door de balkonvloer ging, maar overliep bij een gedeeltelijk verstopte gootaansluiting boven de serre en daar langs de muur naar binnen zakte.',
+          'Reiniging, herstel van de aansluiting en droging van de natte zone beëindigden de jaarlijkse terugkeer. Dit scenario is illustratief; elke situatie vraagt een eigen onderzoek.',
         ],
       },
     ],
     faqs: [
       {
-        question: 'Lekt mijn dakgoot of mijn balkon?',
-        answer: 'Dat is vaak lastig te zien. Vochtvlekken op de gevel, een nat plafond of loslatende verf onder een balkon wijzen op een mogelijke oorzaak.',
+        question: 'Volstaat het reinigen van de goot, of is er meer aan de hand?',
+        answer: 'Reiniging verwijdert de directe oorzaak van overloop, maar niet de schade die het water al in de constructie heeft achtergelaten. Ons onderzoek stelt vast hoe ver het vocht reikt, zodat het herstel beide omvat.',
       },
       {
-        question: 'Kan een verstopte goot tot schade leiden?',
-        answer: 'Ja. Een overlopende goot zet water langs de gevel en kan de voegen en het metselwerk aantasten. Reiniging alleen is niet altijd voldoende.',
+        question: 'Mijn balkon heeft een waterdichte laag. Kan het dan nog lekken?',
+        answer: 'Ja. Waterdichte lagen faallen op de randen en aansluitingen, niet in het vlak. Juist daar is beproeving nodig, want het zichtbare oppervlak zegt weinig over de afdichting eronder.',
       },
       {
-        question: 'Is de balkonvloer altijd de bron?',
-        answer: 'Niet altijd. Het water kan ook via de goot, de gevelaansluiting of de dakrand binnenkomen. Een meting bepaalt de echte route.',
+        question: 'Ik zie alleen in de herfst vocht. Kan ik tot dan wachten?',
+        answer: 'U kunt wachten, maar het vocht dat er al zit droogt niet vanzelf weg en kan in de tussentijd schade aanrichten. Vroeg in kaart brengen houdt het herstel beperkter dan wachten tot het volledige najaar is geweest.',
+      },
+      {
+        question: 'Onderzoeken jullie ook balkons boven winkelruimtes?',
+        answer: 'Ja. Voor bedrijfspanden geldt hetzelfde principe: route van boven naar beneden, metingen ter onderbouwing en een rapport dat als opdracht voor de vakman kan dienen.',
+      },
+      {
+        question: 'Kan het rapport worden gebruikt bij de verzekering als er gevolgschade is?',
+        answer: 'Het rapport beschrijft de oorzaak, het schadebeeld en de meetwaarden, wat de documentatie is die een verzekeraar doorgaans vraagt. De beoordeling en eventuele vergoeding hangen af van uw polisvoorwaarden.',
       },
     ],
   },
