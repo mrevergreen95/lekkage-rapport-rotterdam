@@ -1,0 +1,91 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.astro';
+import { company } from '@/lib/data';
+
+const fasen = [
+  {
+    nr: '01', title: 'Uw situatie bespreken',
+    text: 'Het onderzoek begint met een goed gesprek. U vertelt waar u de schade ziet, wanneer het begon en wat er al is geprobeerd. Wij stellen vragen die helpen bepalen welke onderzoeksmethode het meest kansrijk is: speelt het probleem vooral bij regen, bij watergebruik of continu?',
+    voorbereiden: 'Handig om paraat te hebben: foto\'s van de schade, de datum van eerste constatering, eerdere reparaties en eventuele correspondentie met uw verhuurder, VvE of verzekeraar.',
+    vastgelegd: 'De aanleiding en de vraagstelling worden vastgelegd als eerste hoofdstuk van uw rapport: de onderzoeksgegevens.',
+  },
+  {
+    nr: '02', title: 'Inspectie op locatie',
+    text: 'Onze specialist komt naar uw pand in Rotterdam of omgeving. We starten met een visuele inspectie van de schadeplek én de omliggende constructie: waar het water zichtbaar is, maar ook waar het vandaan zou kunnen komen. Vaak geeft de omgeving van de plek meer informatie dan de plek zelf.',
+    voorbereiden: 'Zorg dat de specialist bij de schadeplek kan en dat ruimtes achter meubels toegankelijk zijn. Bij een VvE of huurwoning: stem vooraf af of toegang tot aangrenzende ruimtes nodig is.',
+    vastgelegd: 'De visuele waarnemingen worden ter plekke met foto\'s gedocumenteerd en later opgenomen in het rapport.',
+  },
+  {
+    nr: '03', title: 'Metingen en documentatie',
+    text: 'Vervolgens voeren we gerichte metingen uit. Denk aan vochtmetingen in plafond, muur of vloer, thermografisch onderzoek met de FLUKE TiS55+ warmtebeeldcamera, drukonderzoek van leidingen, endoscopische inspectie of tracergasonderzoek — afhankelijk van wat uw situatie vraagt.',
+    voorbereiden: 'U hoeft zelf niets mee te meten. Wel is het prettig als u weet waar eventuele toegangsdeuren naar kruipruimte of techniekruimtes zitten.',
+    vastgelegd: 'Meetpunten worden genummerd en per punt wordt de waarde en locatie gedocumenteerd. Deze resultaten komen als tabel in het rapport.',
+  },
+  {
+    nr: '04', title: 'Rapportage en toelichting',
+    text: 'Na het onderzoek stelt u een technisch rapport op met alle bevindingen, meetresultaten, fotodocumentatie, de oorzaakanalyse en een conclusie met hersteladvies. We maken daarbij expliciet onderscheid tussen wat is waargenomen, wat wordt vermoed en wat technisch is bevestigd.',
+    voorbereiden: 'Niets meer: wij leveren het rapport. Heeft u een deadline, bijvoorbeeld vanuit uw verzekeraar? Geef dat aan, dan houden we daar rekening mee.',
+    vastgelegd: 'Het volledige rapport, dat u kunt inzien bij uw verzekeraar, verhuurder, VvE of aannemer. Liever de conclusies doornemen? Dan lichten we het rapport telefonisch toe.',
+  },
+];
+---
+
+<Layout
+  title="Werkwijze lekonderzoek | Lekkage Rapport Rotterdam"
+  description="Hoe verloopt een lekonderzoek? Van eerste gesprek tot technisch rapport: zo werken wij in Rotterdam en omgeving. Bekijk de vier fasen van ons onderzoek."
+  keywords="werkwijze lekonderzoek, hoe werkt lekdetectie, lekkage onderzoek stappen, lekkagerapport proces, lekdetectie Rotterdam"
+>
+  <section class="bg-paper py-14 sm:py-18">
+    <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+      <span class="eyebrow">Werkwijze</span>
+      <h1 class="mt-4 font-serif text-3xl font-bold leading-[1.2] text-ink sm:text-5xl">Van melding tot rapport in vier fasen</h1>
+      <p class="mt-5 text-lg leading-[1.7] text-ink-muted">U wilt weten wat er met uw aanvraag gebeurt. Hieronder leest u precies hoe een lekonderzoek verloopt, wat u kunt voorbereiden en wat u van ons ontvangt.</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+    <ol class="flex flex-col gap-8">
+      {fasen.map((fase) => (
+        <li class="rounded-2xl border border-line bg-white p-7 shadow-sm sm:p-10">
+          <div class="flex items-center gap-4">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-deep font-serif text-lg font-bold text-white">{fase.nr}</span>
+            <h2 class="font-serif text-2xl font-bold text-ink">{fase.title}</h2>
+          </div>
+          <p class="mt-5 text-base leading-[1.75] text-ink-muted">{fase.text}</p>
+          <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="rounded-xl bg-paper p-5">
+              <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-primary">
+                <Icon name="clipboard" class="h-3.5 w-3.5" />
+                Wat kunt u voorbereiden?
+              </p>
+              <p class="mt-2 text-sm leading-relaxed text-ink">{fase.voorbereiden}</p>
+            </div>
+            <div class="rounded-xl bg-paper p-5">
+              <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-primary">
+                <Icon name="fileText" class="h-3.5 w-3.5" />
+                Wat wordt vastgelegd?
+              </p>
+              <p class="mt-2 text-sm leading-relaxed text-ink">{fase.vastgelegd}</p>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="mt-14 rounded-2xl bg-brand-dark p-8 text-center text-white sm:p-12">
+      <h2 class="font-serif text-2xl font-bold sm:text-3xl">Start met fase 1: vertel ons uw situatie</h2>
+      <p class="mt-3 text-base leading-relaxed text-slate-300">Wij bespreken welke vorm van onderzoek bij uw situatie past.</p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="/#rapport-aanvragen" class="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-7 py-3 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-brand-primary-dark">
+          Rapport aanvragen
+          <Icon name="arrowRight" class="h-4 w-4" />
+        </a>
+        <a href={company.phoneLink} class="inline-flex items-center gap-2 rounded-xl border-2 border-white/25 px-7 py-3 text-sm font-bold text-white transition-all hover:border-white hover:bg-white/10">
+          <Icon name="phone" class="h-4 w-4" />
+          Direct bellen
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

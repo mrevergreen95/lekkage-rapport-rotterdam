@@ -15,7 +15,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-5 w-5" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
     </button>
 
-    <h2 id="wa-modal-title" class="pr-8 text-xl font-extrabold text-ink">Direct WhatsApp contact met de monteur</h2>
+    <h2 id="wa-modal-title" class="pr-8 font-serif text-xl font-bold text-ink">Direct WhatsApp contact met de specialist</h2>
     <p class="mt-2 text-sm leading-relaxed text-ink-muted">Vul uw naam en 06-nummer in, dan opent WhatsApp direct.</p>
 
     <form class="mt-6 flex flex-col gap-4" data-wa-form novalidate>
@@ -56,7 +56,7 @@
 
 <script>
   import { company } from '@/lib/data';
-  import { isValidDutchPhone, sendLead } from '@/lib/lead';
+  import { isValidDutchPhone, sendLead, generateLeadId } from '@/lib/lead';
   import { readStoredContact, writeStoredContact } from '@/lib/contact-storage';
 
   const modal = document.querySelector<HTMLElement>('[data-wa-modal]');
@@ -64,6 +64,7 @@
   const errorText = modal?.querySelector<HTMLElement>('[data-wa-error]');
   const closeButton = modal?.querySelector<HTMLButtonElement>('[data-wa-close]');
   let pendingWhatsAppUrl = company.whatsapp;
+  let activeLeadId: string | null = null;
 
   const openModal = (whatsAppUrl: string) => {
     if (!modal || !form) return;
@@ -114,8 +115,10 @@
 
     writeStoredContact({ naam, telefoon });
 
+    if (!activeLeadId) activeLeadId = generateLeadId('wa');
     sendLead({
       leadType: 'whatsapp',
+      leadId: activeLeadId,
       fields: {
         naam,
         telefoon,

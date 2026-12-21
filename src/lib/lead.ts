@@ -7,16 +7,20 @@ type SendLeadInput = {
   fields: LeadFields;
   answers?: LeadFields;
   photos?: string[];
+  leadId?: string;
 };
 
-export async function sendLead({ leadType, fields, answers = {}, photos = [] }: SendLeadInput): Promise<void> {
+export function generateLeadId(prefix = 'lead'): string {
+  return `${prefix}_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+}
+
+export async function sendLead({ leadType, fields, answers = {}, photos = [], leadId }: SendLeadInput): Promise<void> {
   const payload = {
-    lead_id: `lead_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`,
+    lead_id: leadId ?? generateLeadId(),
     submitted_at: new Date().toISOString(),
     lead_type: leadType,
     client_id: company.clientId,
     bedrijfsnaam: company.name,
-    ontvanger_email: company.leadEmail,
     telegram_chat_id: company.telegramChatId,
     portal_url: company.portalUrl,
     portal_urls: company.portalUrls,

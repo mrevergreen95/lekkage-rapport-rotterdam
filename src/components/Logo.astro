@@ -4,17 +4,20 @@ interface Props {
 }
 
 const { variant = 'light' } = Astro.props;
-const wordmarkClass = variant === 'dark' ? 'text-white' : 'text-brand-primary';
+const markFill = variant === 'dark' ? '#092D30' : '#103C40';
+const wordmarkClass = variant === 'dark' ? 'text-white' : 'text-brand-deep';
 ---
 
-<a href="/" class="inline-flex items-center gap-3 no-underline" aria-label="Lekkage Opsporen Rotterdam, naar de homepage">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="h-10 w-10 shrink-0" aria-hidden="true">
-    <rect width="64" height="64" rx="14" fill="#0B2447"/>
-    <path d="M32 12 46 28a16 16 0 1 1-28 0z" fill="none" stroke="#FF7B00" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M24 40a8 8 0 0 0 8 8" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+<a href="/" class="inline-flex items-center gap-3 no-underline" aria-label="Lekkage Rapport Rotterdam, naar de homepage">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="h-11 w-11 shrink-0" width="44" height="44" aria-hidden="true">
+    <rect x="8" y="4" width="48" height="56" rx="8" fill={markFill} />
+    <path d="M20 20h20M20 28h24M20 36h14" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M20 46h10" stroke="#E6F3ED" stroke-width="3.2" stroke-linecap="round" opacity="0.7" />
+    <path d="M42 40c3.6 4.4 5.4 7.2 5.4 9.8A5.6 5.6 0 0 1 42 55.4a5.6 5.6 0 0 1-5.4-5.6c0-2.6 1.8-5.4 5.4-9.8z" fill="#08785E" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round" />
+    <circle cx="42" cy="49.6" r="1.6" fill="#ffffff" />
   </svg>
   <span class="leading-tight">
-    <span class={`block text-base font-extrabold tracking-tight ${wordmarkClass}`}>Lekkage Opsporen</span>
-    <span class="block text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Rotterdam</span>
+    <span class={`block font-serif text-[19px] font-bold tracking-tight ${wordmarkClass}`}>Lekkage Rapport</span>
+    <span class="block text-[10.5px] font-bold uppercase tracking-[0.28em] text-brand-primary">Rotterdam</span>
   </span>
 </a>

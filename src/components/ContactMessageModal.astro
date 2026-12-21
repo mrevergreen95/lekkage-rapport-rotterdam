@@ -5,7 +5,7 @@
   aria-modal="true"
   aria-labelledby="contact-modal-title"
 >
-  <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl sm:p-8">
+  <div class="relative w-full max-w-md rounded-2xl border border-line bg-white p-6 shadow-2xl sm:p-8">
     <button
       type="button"
       class="absolute right-4 top-4 rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-gray-100 hover:text-brand-primary"
@@ -17,10 +17,8 @@
 
     <div data-contact-form-view>
       <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-tint text-brand-primary">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      </span>
-      <h2 id="contact-modal-title" class="mt-4 pr-8 text-xl font-extrabold text-ink">Stuur ons een bericht</h2>
-      <p class="mt-2 text-sm leading-relaxed text-ink-muted">Heeft u een vraag over een lekkage? Laat uw gegevens achter en wij nemen telefonisch contact met u op.</p>
+      <h2 id="contact-modal-title" class="mt-4 pr-8 font-serif text-xl font-bold text-ink">Stuur ons een bericht</h2>
+      <p class="mt-2 text-sm leading-relaxed text-ink-muted">Heeft u een vraag over een lekkagerapport of de mogelijkheden van technisch onderzoek? Laat uw gegevens achter en wij bellen u terug.</p>
 
       <form class="mt-6 flex flex-col gap-4" data-contact-form novalidate>
         <label class="flex flex-col gap-1.5">
@@ -143,7 +141,7 @@
 
 <script>
   import { company } from '@/lib/data';
-  import { isValidDutchPhone, sendLead } from '@/lib/lead';
+  import { isValidDutchPhone, sendLead, generateLeadId } from '@/lib/lead';
   import { readStoredContact, writeStoredContact } from '@/lib/contact-storage';
 
   const modal = document.querySelector<HTMLElement>('[data-contact-modal]');
@@ -158,6 +156,7 @@
 
   let isSubmitting = false;
   let lastFocus: HTMLElement | null = null;
+  let activeLeadId: string | null = null;
 
   const resetToFormView = () => {
     if (!formView || !successView || !form) return;
@@ -255,9 +254,11 @@
 
     errorText?.classList.add('hidden');
     setSubmitting(true);
+    if (!activeLeadId) activeLeadId = generateLeadId('wa');
     try {
       await sendLead({
         leadType: 'contact_bericht',
+        leadId: activeLeadId,
         fields: { naam, telefoon, omschrijving: bericht },
         answers: {
           'Contactmethode': 'Bericht via website',
@@ -268,6 +269,7 @@
       formView?.classList.add('hidden');
       successView?.classList.remove('hidden');
       successView?.classList.add('flex');
+      activeLeadId = null;
     } catch {
       showError('Het versturen is mislukt. Probeer het opnieuw of bel ons op ' + company.phone + '.');
     } finally {

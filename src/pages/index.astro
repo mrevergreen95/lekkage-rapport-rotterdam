@@ -1,85 +1,233 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import Icon from '@/components/Icon.astro';
-import Hero from '@/components/home/Hero.astro';
-import UspBar from '@/components/home/UspBar.astro';
-import StopSection from '@/components/home/StopSection.astro';
-import MethodsSection from '@/components/home/MethodsSection.astro';
-import InsuranceSection from '@/components/home/InsuranceSection.astro';
+import LeadForm from '@/components/LeadForm.astro';
 import { getCollection } from 'astro:content';
-import { specializations, serviceCategories, services, locations, company } from '@/lib/data';
+import { company, reportAudiences } from '@/lib/data';
 
-const latestPosts = (await getCollection('blog'))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
+const allPosts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const latestPosts = allPosts.slice(0, 3);
 const dateFormatter = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
 
-const servicesByCategory = serviceCategories.map((category) => ({
-  ...category,
-  items: services.filter((service) => service.category === category.slug),
-}));
-
-const PROJECT_BOUNDS = {
-  minLat: 51.6,
-  maxLat: 52.25,
-  minLng: 4.1,
-  maxLng: 4.9,
+const readingTime = (post: { body?: string }) => {
+  const words = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length;
+  return `${Math.max(3, Math.round(words / 220))} min leestijd`;
 };
 
-const projectPin = (lat: number, lng: number) => {
-  const left = 12 + ((lng - PROJECT_BOUNDS.minLng) / (PROJECT_BOUNDS.maxLng - PROJECT_BOUNDS.minLng)) * 76;
-  const top = 12 + (1 - (lat - PROJECT_BOUNDS.minLat) / (PROJECT_BOUNDS.maxLat - PROJECT_BOUNDS.minLat)) * 76;
-  return { left: Math.round(left * 10) / 10, top: Math.round(top * 10) / 10 };
-};
-
-const mapPins = [
-  {
-    slug: '__hq__',
-    name: company.city,
-    href: '/',
-    arrivalTime: '± 30 min',
-    ...projectPin(company.geo.latitude, company.geo.longitude),
-  },
-  ...locations.map((location) => ({
-    slug: location.slug,
-    name: location.name,
-    href: `/locaties/${location.slug}`,
-    arrivalTime: location.arrivalTime,
-    ...projectPin(location.lat, location.lng),
-  })),
+const heroPoints = [
+  { icon: 'search', text: 'Onderzoek naar de oorzaak' },
+  { icon: 'cameraDoc', text: 'Meetresultaten en fotodocumentatie' },
+  { icon: 'fileText', text: 'Duidelijke conclusies en hersteladvies' },
 ];
+
+const rapportOnderdelen = [
+  { nr: '01', title: 'Situatie en schadebeeld', text: 'Wat is er aan de hand, wanneer is de schade ontdekt en waar is deze zichtbaar? Wij beschrijven het schadebeeld met datum, plek en omvang, zodat de situatie goed gedocumenteerd is.' },
+  { nr: '02', title: 'Onderzoeksmethoden', text: 'Welke technieken zijn gebruikt om de oorzaak te vinden: vochtmeting, thermografie of endoscopie. Zo is altijd duidelijk hoe de bevindingen tot stand zijn gekomen.' },
+  { nr: '03', title: 'Meetresultaten', text: 'De uitkomsten van metingen in overzichtelijke tabellen. U ziet precies waar vocht is gemeten, met welke waarden en wat die waarden betekenen.' },
+  { nr: '04', title: 'Fotodocumentatie', text: 'Zorgvuldige fotoregistratie van de schade, de meetpunten en de bevindingen. Elke foto is genummerd en voorzien van een korte toelichting.' },
+  { nr: '05', title: 'Oorzaakanalyse', text: 'De technisch onderbouwde inschatting van waar het water vandaan komt. Wij maken duidelijk onderscheid tussen waarneming, vermoeden en bevestigde oorzaak.' },
+  { nr: '06', title: 'Conclusie en hersteladvies', text: 'Een heldere conclusie in begrijpelijke taal, met praktische vervolgstappen voor herstel en eventueel aanvullend onderzoek.' },
+];
+
+const doelgroepen = [
+  { nr: '01', icon: 'shieldCheck', title: 'Verzekering', text: 'Voor het documenteren van waterschade, onderzoeksbevindingen en de vermoedelijke oorzaak.', slug: 'rapport-voor-verzekering' },
+  { nr: '02', icon: 'building', title: 'VvE', text: 'Voor situaties waarin meerdere appartementen, gedeelde leidingen of gemeenschappelijke bouwdelen betrokken zijn.', slug: 'rapport-voor-vve' },
+  { nr: '03', icon: 'key', title: 'Huurders en verhuurders', text: 'Voor het zorgvuldig vastleggen van schade, meldingen en technische bevindingen.', slug: 'rapport-voor-huurder-verhuurder' },
+  { nr: '04', icon: 'folder', title: 'Vastgoedbeheer', text: 'Voor beheerders die behoefte hebben aan overzichtelijke documentatie en praktische vervolgstappen.', slug: 'rapport-voor-vastgoedbeheer' },
+];
+
+const fasen = [
+  { nr: '01', title: 'Uw situatie bespreken', text: 'U vertelt kort wat er speelt: waar u de schade ziet, wanneer het begon en wat er al is gedaan. Wij bepalen samen welke vorm van onderzoek past en wat u alvast kunt voorbereiden, zoals foto\'s of eerdere rapportages.' },
+  { nr: '02', title: 'Inspectie op locatie', text: 'Onze specialist komt naar uw pand in Rotterdam of omgeving. We starten met een visuele inspectie van de schadeplek en de omliggende constructie, zodat we gericht kunnen meten.' },
+  { nr: '03', title: 'Metingen en documentatie', text: 'We voeren gerichte metingen uit met onder andere de FLUKE TiS55+ thermografische camera en een vochtmeter. Alle bevindingen, meetpunten en foto\'s worden ter plekke vastgelegd.' },
+  { nr: '04', title: 'Rapportage en toelichting', text: 'U ontvangt een technisch rapport met bevindingen, meetresultaten, fotodocumentatie en een heldere conclusie. Liever even de conclusies doornemen? Dan lichten wij het rapport telefonisch toe.' },
+];
+
+const methoden = [
+  { icon: 'droplet', name: 'Vochtmeting', wat: 'Het vochtgehalte van muren, vloeren en plafonds op en rond de schadeplek.', wanneer: 'Bij zichtbare vochtplekken, verkleuringen of schimmelvorming.', info: 'Meetpunten met vochtwaarden die laten zien of het vocht omhoog loopt, nat is van onder of ophoopt op één plek.', rapport: 'Een meettabel met per meetpunt de waarde en locatie.' },
+  { icon: 'thermometer', name: 'Thermografisch onderzoek', wat: 'Temperatuurverschillen aan oppervlakken met de FLUKE TiS55+ warmtebeeldcamera.', wanneer: 'Bij vermoedelijke leidinglekkages in vloeren en wanden, of warmteverlies.', info: 'Afwijkende temperatuurpatronen die verraden waar warm of koud water een constructie in loopt.', rapport: 'Thermische opnames met toelichting op de zichtbare patronen.' },
+  { icon: 'gauge', name: 'Drukonderzoek', wat: 'Leidingsecties worden onder druk gezet om verlies zichtbaar te maken.', wanneer: 'Bij een dalende watermeterstand of drukverlies in een leidingensysteem.', info: 'Zekerheid over óf een leiding lekt en op welke sectie het verlies zit.', rapport: 'Testopzet, drukwaarden en bevinding per geteste sectie.' },
+  { icon: 'search', name: 'Endoscopische inspectie', wat: 'Visuele inspectie via een dunne camera in holtes, spouwen en leidingen.', wanneer: 'Waar de constructie het onderzoek naar binnen niet toelaat zonder sloopwerk.', info: 'Direct zicht op de binnenkant van constructies en leidingen op de vermoedelijke plek.', rapport: 'Beelddocumentatie van de binnenzijde met toelichting.' },
+  { icon: 'waves', name: 'Tracergasonderzoek', wat: 'Niet-brandbaar traceergas wordt in het leidingnet gebracht en aan het oppervlak opgespoord.', wanneer: 'Bij lekkages in slecht bereikbare leidingen, zoals onder vloeren of in beton.', info: 'De exacte plek waar het gas ontsnapt: de locatie van het lek.', rapport: 'De aangetoonde lekkagelocatie met fotoregistratie.' },
+  { icon: 'eye', name: 'Visuele inspectie', wat: 'Grondige beoordeling van zichtbare sporen, aansluitingen en constructiedetails.', wanneer: 'Altijd: elke inspectie begint met een zorgvuldige waarneming.', info: 'Context die metingen begrijpelijk maakt: waar het water vandaan komt en welke route het nam.', rapport: 'Fotodocumentatie met genummerde waarnemingen.' },
+];
+
+const checklistItems = [
+  "Foto's van de vochtplek",
+  'Datum van de eerste constatering',
+  'Eerdere reparaties in de omgeving van de schade',
+  'Correspondentie met betrokken partijen',
+  'Relevante bouwkundige informatie',
+  'Beschikbare eerdere rapportages',
+];
+
+const faqs = [
+  { q: 'Wanneer heb ik een lekkagerapport nodig?', a: 'Een lekkagerapport is waardevol zodra duidelijkheid over de oorzaak van waterschade nodig is: bij een claim bij uw verzekeraar, bij een meningsverschil over schade tussen buren of in een VvE, of wanneer een herstelbedrijf wil weten waar het water vandaan komt voordat er gewerkt wordt. Ook als de oorzaak al lang onduidelijk blijft, geeft een onderzoek vaak de doorbraak.' },
+  { q: 'Wat staat er precies in het rapport?', a: 'Het rapport bevat de onderzoeksgegevens, de aanleiding en het schadebeeld, de gebruikte onderzoeksmethoden, meetresultaten, fotodocumentatie, een oorzaakanalyse en een conclusie met hersteladvies. Wij schrijven in begrijpelijke taal, zodat u het rapport ook aan anderen kunt voorleggen zonder technische vertaling.' },
+  { q: 'Kan ik het rapport bij mijn verzekeraar indienen?', a: 'Ja, het rapport is bedoeld om schade te documenteren en bevindingen technisch te onderbouwen. Of en hoe uw schade wordt vergoed, beoordeelt uw verzekeraar altijd op basis van uw polisvoorwaarden en persoonlijke omstandigheden. Het rapport helpt u die beoordeling zo soepel mogelijk te laten verlopen.' },
+  { q: 'Wat gebeurt er wanneer de oorzaak nog onzeker is?', a: 'Niet elk onderzoek levert in één keer een bevestigde oorzaak op. In dat geval leggen we in het rapport vast wat we wél hebben vastgesteld, welke oorzaak het meest waarschijnlijk is en welke aanvullende controle zinvol is. U weet dan precies waar u aan toe bent.' },
+  { q: 'Welke documenten moet ik voorbereiden?', a: 'Handig zijn foto\'s van de schade, de datum waarop u het probleem eerst zag, eerdere reparaties, correspondentie met bijvoorbeeld uw verhuurder of VvE, en eventuele bouwkundige informatie of oudere rapportages. Niet alles nodig? We halen er samen het belangrijkste uit.' },
+  { q: 'Kan een VvE een onderzoek aanvragen?', a: 'Ja, zeker. Bij lekkages vanuit gemeenschappelijke delen of tussen appartementen is het vaak juist belangrijk dat de bevindingen objectief en zorgvuldig worden vastgelegd. Wij rapporteren aan het bestuur of de beheerder, zodat alle betrokken bewoners op dezelfde feiten kunnen bouwen.' },
+  { q: 'Kan ik ook als huurder een aanvraag doen?', a: 'Dat kan. Als huurder wilt u soms technische onderbouwing van wat er speelt, bijvoorbeeld richting uw verhuurder. We stemmen de opdracht en kosten altijd vooraf af, zodat iedereen weet waar hij of zij aan toe komt.' },
+  { q: 'Wat kost het onderzoek?', a: 'Het basistarief is €395,- exclusief btw. Hierin zijn maximaal drie uur lekdetectie, een vochtmeting en de technische rapportage inbegrepen. Mocht extra onderzoek nodig zijn, dan bespreken we dat altijd eerst met u voordat er kosten bij komen.' },
+  { q: 'Wat is het verschil tussen lekdetectie en een schaderapport?', a: 'Lekdetectie is het onderzoek zelf: het vinden van de oorzaak met metingen en inspectie. Het rapport is de documentatie daarvan. Beide horen bij onze dienstverlening: u krijgt dus geen losse losse bevindingen, maar een volledig onderbouwd document dat u kunt gebruiken.' },
+  { q: 'Kan ik een bestaande rapportage laten beoordelen?', a: 'Ja, wij kunnen een bestaande rapportage of bevinding tegen het licht houden en met eigen metingen toetsen. Dat is nuttig wanneer partijen het niet eens zijn of wanneer een eerdere conclusie uw situatie niet goed verklaart.' },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
 ---
 
 <Layout
-  title="Lekkage Opsporen Rotterdam | Lekdetectie zonder onnodig breekwerk"
-  description="Non-destructieve lekdetectie in Rotterdam en omgeving. Vast tarief van €395,- excl. btw, inclusief erkend verzekeringsrapport. Snel advies, duidelijke bevindingen."
-  keywords="lekdetectie rotterdam, lekkage opsporen, lekdetectie, vochtmeting, erkend lekdetectierapport, lekkage zonder breekwerk"
+  title="Lekkagerapport Rotterdam | Onderzoek & Rapportage"
+  description="Een lekkagerapport nodig in Rotterdam? Laat de oorzaak van waterschade onderzoeken en ontvang een helder technisch rapport. Vraag een onderzoek aan."
+  keywords="lekkagerapport Rotterdam, lekkage rapport, lekdetectierapport, schaderapport lekkage, waterschade rapport, technisch lekkageonderzoek, lekdetectie met rapportage"
 >
-  <Hero />
-  <UspBar />
 
-  <StopSection />
-  <MethodsSection />
-  <InsuranceSection />
+  <!-- SECTIE 1: HERO -->
+  <section id="rapport-aanvragen" class="relative overflow-hidden bg-paper">
+    <div class="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-12 px-4 py-12 sm:px-6 lg:grid-cols-[55%_45%] lg:gap-16 lg:px-8 lg:py-20">
+      <div class="flex flex-col items-start">
+        <span class="eyebrow">Lekdetectie &amp; technische rapportage</span>
+        <h1 class="mt-5 font-serif text-4xl font-bold leading-[1.12] tracking-tight text-ink sm:text-5xl lg:text-[56px]">
+          Lekkagerapport<br />
+          <span class="text-brand-primary">in Rotterdam</span>
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-[1.7] text-ink-muted">
+          Een vochtplek vertelt u waar de schade zit. Een lekonderzoek helpt vaststellen waar het water vandaan komt. U ontvangt de bevindingen, foto's en vervolgstappen in één technisch rapport.
+        </p>
+        <ul class="mt-8 flex flex-col gap-3">
+          {heroPoints.map((point) => (
+            <li class="flex items-center gap-3 text-base font-semibold text-ink">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-brand-primary/20 bg-brand-tint text-brand-primary">
+                <Icon name={point.icon} class="h-4.5 w-4.5" />
+              </span>
+              {point.text}
+            </li>
+          ))}
+        </ul>
+        <a href="/voorbeeldrapport" class="group mt-8 inline-flex items-center gap-2 text-base font-bold text-brand-primary transition-colors hover:text-brand-primary-dark">
+          Bekijk een voorbeeldrapport
+          <Icon name="arrowRight" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </a>
 
-  <section class="bg-brand-tint/50 py-20">
+        <!-- Documentpreview -->
+        <div class="pointer-events-none relative mt-12 hidden w-full max-w-md select-none lg:block" aria-hidden="true">
+          <div class="doc-sheet rotate-[-2deg] p-6" style="width: 420px;">
+            <div class="flex items-center justify-between border-b border-line pb-4">
+              <span class="flex items-center gap-2">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-deep">
+                  <Icon name="droplet" class="h-4 w-4 text-brand-tint" />
+                </span>
+                <span class="font-serif text-sm font-bold text-ink">Lekkage Rapport Rotterdam</span>
+              </span>
+              <span class="rounded-full bg-brand-tint px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-primary">Voorbeeld</span>
+            </div>
+            <p class="mt-5 font-serif text-lg font-bold leading-snug text-ink">Technisch Lekdetectierapport</p>
+            <div class="mt-4 flex flex-col gap-2 text-xs text-ink-muted">
+              <p class="flex items-center gap-2"><span class="doc-number">01</span> Aanleiding en schadebeeld</p>
+              <p class="flex items-center gap-2"><span class="doc-number">02</span> Onderzoeksmethoden</p>
+              <p class="flex items-center gap-2"><span class="doc-number">03</span> Meetbevindingen</p>
+            </div>
+            <svg viewBox="0 0 340 70" class="mt-4 h-16 w-full" aria-hidden="true">
+              <rect x="0" y="0" width="340" height="70" rx="8" fill="#F8FAF7" />
+              <path d="M10 55 L60 55 L60 25 L120 25 L120 40 L180 40 L180 30 L240 30 L240 55 L330 55" fill="none" stroke="#08785E" stroke-width="2" />
+              <circle cx="120" cy="25" r="4" fill="#08785E" />
+              <text x="128" y="20" font-size="9" fill="#172C30" font-weight="700">Meetpunt 4 · 62% vocht</text>
+            </svg>
+            <div class="mt-4 rounded-lg border-l-4 border-brand-primary bg-brand-tint/70 px-4 py-3">
+              <p class="text-xs font-bold text-ink">Conclusie</p>
+              <p class="mt-1 text-[11px] leading-relaxed text-ink-muted">De bevindingen wijzen op een lekkage in de afvoerleiding onder de badkamer. Aanbevolen wordt gerichte herstelwerkzaamheden te plannen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full lg:mt-6">
+        <LeadForm />
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTIE 2: WAT ONTVANGT U? -->
+  <section class="bg-white py-20 lg:py-24" data-rapport-docs>
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-2xl text-center">
-        <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">Specialisaties</span>
-        <h2 class="mt-3 text-3xl font-extrabold leading-[1.2] text-ink sm:text-4xl">Waar we het vaakst voor worden ingeschakeld</h2>
+        <span class="eyebrow">Het rapport</span>
+        <h2 class="mt-4 font-serif text-3xl font-bold leading-[1.2] text-ink sm:text-4xl">Wat staat er in een lekkagerapport?</h2>
       </div>
-      <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {specializations.map((item) => (
-          <a
-            href={`/diensten/${item.slug}`}
-            class="group flex flex-col rounded-2xl border border-ink/10 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-primary/30 hover:shadow-lg"
-          >
-            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-tint text-brand-primary transition-colors group-hover:bg-brand-primary group-hover:text-white">
-              <Icon name={item.icon} class="h-6 w-6" />
-            </span>
-            <h3 class="mt-5 text-lg font-bold text-ink">{item.name}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{item.desc}</p>
-            <span class="mt-auto flex items-center gap-1 pt-5 text-sm font-bold text-brand-primary">
+
+      <div class="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-[380px_1fr]">
+        <div class="flex flex-col gap-2" data-doc-list>
+          {rapportOnderdelen.map((onderdeel, index) => (
+            <button
+              type="button"
+              class="group flex items-start gap-4 rounded-xl border-2 border-line bg-white p-4 text-left transition-all duration-200 hover:border-brand-primary/50"
+              data-doc-button
+              data-doc-index={index}
+            >
+              <span class="doc-number">{onderdeel.nr}</span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-sm font-bold text-ink">{onderdeel.title}</span>
+                <span class="mt-0.5 line-clamp-2 hidden text-xs leading-relaxed text-ink-muted sm:block">{onderdeel.text}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <div class="doc-sheet relative self-start p-7 sm:p-10 lg:sticky lg:top-24" data-doc-preview>
+          {rapportOnderdelen.map((onderdeel, index) => (
+            <div class={index === 0 ? '' : 'hidden'} data-doc-panel data-doc-index={index}>
+              <div class="flex items-center gap-3 border-b border-line pb-5">
+                <span class="doc-number">{onderdeel.nr}</span>
+                <h3 class="font-serif text-2xl font-bold text-ink">{onderdeel.title}</h3>
+              </div>
+              <p class="mt-5 text-base leading-[1.75] text-ink-muted">{onderdeel.text}</p>
+              <div class="mt-8 rounded-xl bg-paper p-5">
+                <p class="text-xs font-bold uppercase tracking-wider text-brand-primary">In uw rapport</p>
+                <p class="mt-2 text-sm leading-relaxed text-ink">{onderdeel.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="mt-12 text-center">
+        <a href="/voorbeeldrapport" class="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-7 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-brand-primary-dark hover:shadow-lg">
+          Bekijk het volledige voorbeeldrapport
+          <Icon name="arrowRight" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTIE 3: VOOR WIE -->
+  <section class="bg-paper py-20 lg:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="eyebrow">Voor wie</span>
+        <h2 class="mt-4 font-serif text-3xl font-bold leading-[1.2] text-ink sm:text-4xl">Een rapport dat aansluit op uw situatie</h2>
+      </div>
+      <div class="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {doelgroepen.map((groep) => (
+          <a href={`/diensten/${groep.slug}`} class="group flex flex-col rounded-2xl border border-line bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-primary/50 hover:shadow-lg">
+            <div class="flex items-center justify-between">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-tint text-brand-primary transition-colors group-hover:bg-brand-primary group-hover:text-white">
+                <Icon name={groep.icon} class="h-5 w-5" />
+              </span>
+              <span class="font-serif text-2xl font-bold text-line transition-colors group-hover:text-brand-tint">{groep.nr}</span>
+            </div>
+            <h3 class="mt-6 font-serif text-xl font-bold text-ink">{groep.title}</h3>
+            <p class="mt-3 flex-1 text-sm leading-[1.7] text-ink-muted">{groep.text}</p>
+            <span class="mt-6 flex items-center gap-2 border-t border-line pt-4 text-sm font-bold text-brand-primary">
               Meer informatie
               <Icon name="arrowRight" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </span>
@@ -89,158 +237,263 @@ const mapPins = [
     </div>
   </section>
 
-  <section id="diensten" class="bg-white py-20">
+  <!-- SECTIE 4: VAN MELDING TOT RAPPORT -->
+  <section class="bg-white py-20 lg:py-24">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-2xl text-center">
-        <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">Diensten</span>
-        <h2 class="mt-3 text-3xl font-extrabold leading-[1.2] text-ink sm:text-4xl">Alle lekdetectie-diensten</h2>
-        <p class="mt-4 text-base leading-relaxed text-ink-muted">Van een natte kelder tot een lekkende dakgoot: kies de dienst die bij uw situatie past.</p>
+        <span class="eyebrow">Werkwijze</span>
+        <h2 class="mt-4 font-serif text-3xl font-bold leading-[1.2] text-ink sm:text-4xl">Hoe verloopt een lekonderzoek?</h2>
       </div>
-      <div class="mt-12 flex flex-col gap-12">
-        {servicesByCategory.map((category) => (
-          <div>
-            <h3 class="mb-6 flex items-center gap-3 text-xl font-bold text-ink">
-              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-tint text-brand-primary">
-                <Icon name={category.icon} class="h-4 w-4" />
-              </span>
-              {category.name}
-            </h3>
-            <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {category.items.map((service) => (
-                <li>
-                  <a
-                    href={`/diensten/${service.slug}`}
-                    class="group flex items-center justify-between gap-3 rounded-xl border border-ink/10 bg-white px-5 py-4 text-sm font-semibold text-ink transition-all hover:border-brand-primary/40 hover:bg-brand-tint/40"
-                  >
-                    {service.name}
-                    <Icon name="chevronRight" class="h-4 w-4 shrink-0 text-ink-muted transition-transform group-hover:translate-x-1 group-hover:text-brand-primary" />
-                  </a>
-                </li>
-              ))}
-            </ul>
+
+      <ol class="relative mt-16 flex flex-col gap-10 before:absolute before:left-[27px] before:top-4 before:h-[calc(100%-2rem)] before:w-px before:bg-line lg:before:left-1/2">
+        {fasen.map((fase, index) => (
+          <li class:list={['relative flex flex-col gap-4 pl-16 lg:w-1/2 lg:pl-0', index % 2 === 0 ? 'lg:pr-14 lg:text-right' : 'lg:ml-auto lg:pl-14']}>
+            <span class:list={['absolute top-0 flex h-14 w-14 items-center justify-center rounded-xl bg-brand-deep font-serif text-lg font-bold text-white shadow-lg', 'left-0', index % 2 === 0 ? 'lg:-right-7 lg:left-auto' : 'lg:-left-7']}>
+              {fase.nr}
+            </span>
+            <div class="rounded-2xl border border-line bg-paper p-6 lg:p-7">
+              <h3 class="font-serif text-xl font-bold text-ink">{fase.title}</h3>
+              <p class="mt-3 text-sm leading-[1.75] text-ink-muted">{fase.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="mt-14 text-center">
+        <a href="/werkwijze" class="inline-flex items-center gap-2 rounded-xl border-2 border-brand-primary px-7 py-3 text-sm font-bold text-brand-primary transition-all hover:bg-brand-primary hover:text-white">
+          Bekijk de volledige werkwijze
+          <Icon name="arrowRight" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTIE 5: ONDERZOEKSMETHODEN -->
+  <section class="bg-paper py-20 lg:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="eyebrow">Methoden</span>
+        <h2 class="mt-4 font-serif text-3xl font-bold leading-[1.2] text-ink sm:text-4xl">Hoe wordt de oorzaak onderzocht?</h2>
+        <p class="mt-5 text-base leading-relaxed text-ink-muted">Wij kiezen per situatie de methode die het meest zegt. Zo blijft de schade aan uw pand beperkt.</p>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {methoden.map((methode) => (
+          <div class="flex flex-col rounded-2xl border border-line bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-tint text-brand-primary">
+              <Icon name={methode.icon} class="h-5 w-5" />
+            </span>
+            <h3 class="mt-4 font-serif text-lg font-bold text-ink">{methode.name}</h3>
+            <dl class="mt-4 flex flex-1 flex-col gap-2.5 text-sm leading-relaxed">
+              <div>
+                <dt class="text-[11px] font-bold uppercase tracking-wider text-brand-primary">Wat wordt onderzocht?</dt>
+                <dd class="mt-0.5 text-ink-muted">{methode.wat}</dd>
+              </div>
+              <div>
+                <dt class="text-[11px] font-bold uppercase tracking-wider text-brand-primary">Wanneer geschikt?</dt>
+                <dd class="mt-0.5 text-ink-muted">{methode.wanneer}</dd>
+              </div>
+              <div>
+                <dt class="text-[11px] font-bold uppercase tracking-wider text-brand-primary">Welke informatie?</dt>
+                <dd class="mt-0.5 text-ink-muted">{methode.info}</dd>
+              </div>
+              <div>
+                <dt class="text-[11px] font-bold uppercase tracking-wider text-brand-primary">In het rapport</dt>
+                <dd class="mt-0.5 text-ink-muted">{methode.rapport}</dd>
+              </div>
+            </dl>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section id="werkgebied" class="bg-white py-20">
+  <!-- SECTIE 6: KOSTEN -->
+  <section class="bg-white py-20 lg:py-24">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-2xl text-center">
-        <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">Werkgebied</span>
-        <h2 class="mt-3 text-3xl font-extrabold leading-[1.2] text-ink sm:text-4xl">Actief in <span class="text-brand-primary">Rotterdam</span> en omgeving</h2>
-        <p class="mt-4 text-base leading-relaxed text-ink-muted">Wij komen naar u toe in heel Rijnmond en daarbuiten. Kies uw plaats voor meer informatie.</p>
+        <span class="eyebrow">Tarief</span>
+        <h2 class="mt-4 font-serif text-3xl font-bold leading-[1.2] text-ink sm:text-4xl">Wat kost een lekkagerapport?</h2>
       </div>
 
-      <div class="mt-12 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
-        <div class="flex flex-col justify-between overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-lg lg:col-span-5 lg:order-1 min-h-[460px]">
-          <div class="wg-local-map relative w-full flex-1 overflow-hidden" style="min-height: 400px;" data-wg-map>
-            <svg class="h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <defs>
-                <linearGradient id="wg-land" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#f8fafc" />
-                  <stop offset="100%" stop-color="#eef2f7" />
-                </linearGradient>
-                <pattern id="wg-grid" width="8" height="8" patternUnits="userSpaceOnUse">
-                  <path d="M 8 0 L 0 0 0 8" fill="none" stroke="#e2e8f0" stroke-width="0.15" />
-                </pattern>
-              </defs>
-              <rect x="0" y="0" width="100" height="100" fill="url(#wg-land)" />
-              <rect x="0" y="0" width="100" height="100" fill="url(#wg-grid)" />
-              <polygon points="4,22 18,10 38,6 58,8 76,14 92,24 96,44 90,66 78,84 56,94 34,92 16,80 6,58" fill="#e8eef7" opacity="0.55" />
-              <polygon points="12,30 26,18 46,14 66,18 82,28 86,48 78,68 62,82 40,84 22,74 12,54" fill="#e2ebf5" opacity="0.7" />
-              <path d="M 2 62 C 18 56, 30 64, 46 60 S 74 50, 98 56" fill="none" stroke="#bfdbfe" stroke-width="2.4" opacity="0.7" />
-              <path d="M 20 2 C 26 20, 30 40, 44 52 S 68 72, 74 98" fill="none" stroke="#dbeafe" stroke-width="1.6" opacity="0.6" />
-              <path d="M 50 0 C 50 18, 48 36, 50 52" fill="none" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="3 2" opacity="0.6" />
-              <circle cx="50" cy="50" r="20" fill="none" stroke="#0B2447" stroke-width="0.3" stroke-dasharray="1.5 1.5" opacity="0.35" />
-              <circle cx="50" cy="50" r="34" fill="none" stroke="#0B2447" stroke-width="0.3" stroke-dasharray="1.5 1.5" opacity="0.25" />
-              <circle cx="50" cy="50" r="46" fill="none" stroke="#0B2447" stroke-width="0.3" stroke-dasharray="1.5 1.5" opacity="0.18" />
-              <text x="88" y="8" text-anchor="end" font-size="3" font-weight="700" letter-spacing="0.5" fill="#94a3b8">REGIO ZUID-HOLLAND</text>
-            </svg>
-            <div class="absolute inset-0" data-wg-pins>
-              {mapPins.map((pin) => (
-                <a
-                  href={pin.href}
-                  class="wg-pin group absolute -translate-x-1/2 -translate-y-1/2"
-                  style={`left: ${pin.left}%; top: ${pin.top}%;`}
-                  data-map-pin={pin.slug}
-                  aria-label={`${pin.name}, ${pin.arrivalTime}`}
-                >
-                  {pin.slug === '__hq__' ? (
-                    <span class="relative flex h-4 w-4">
-                      <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-primary opacity-40"></span>
-                      <span class="relative inline-flex h-4 w-4 rounded-full border-2 border-white bg-brand-primary shadow-md"></span>
-                    </span>
-                  ) : (
-                    <span class="wg-dot block h-3 w-3 rounded-full border-2 border-white bg-brand-primary shadow transition-transform duration-200 group-hover:scale-150"></span>
-                  )}
-                  <span
-                    class={`wg-tag pointer-events-none absolute left-1/2 top-full z-10 mt-1 -translate-x-1/2 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold shadow transition-all duration-150 ${
-                      pin.slug === '__hq__'
-                        ? 'bg-brand-dark text-white'
-                        : 'bg-white text-ink ring-1 ring-ink/10 group-hover:bg-brand-primary group-hover:text-white'
-                    }`}
-                  >
-                    {pin.name} · {pin.arrivalTime}
-                  </span>
-                </a>
-              ))}
-            </div>
+      <div class="mx-auto mt-14 grid max-w-4xl grid-cols-1 items-start gap-8 lg:grid-cols-2">
+        <div class="overflow-hidden rounded-2xl border border-line bg-white shadow-lg">
+          <div class="border-b border-line bg-brand-deep p-8 text-white">
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-tint">Onderzoek op locatie</p>
+            <p class="mt-3 flex items-baseline gap-2">
+              <span class="font-serif text-5xl font-bold">€395,-</span>
+              <span class="text-sm text-slate-300">exclusief btw</span>
+            </p>
           </div>
-          <div class="flex items-center justify-between gap-3 border-t border-gray-100 bg-white px-5 py-4">
-            <span class="flex items-center gap-2 text-sm font-semibold text-ink">
-              <span class="relative flex h-2.5 w-2.5">
-                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60"></span>
-                <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-success"></span>
-              </span>
-              Direct inzetbaar in Rotterdam &amp; regio
-            </span>
-            <span class="shrink-0 rounded-full bg-brand-tint px-2.5 py-1 text-xs font-bold text-brand-primary">{locations.length + 1}+ plaatsen</span>
-          </div>
+          <ul class="flex flex-col gap-3 p-8">
+            {['Maximaal drie uur lekdetectie', 'Vochtmeting', 'Technische rapportage'].map((item) => (
+              <li class="flex items-center gap-3 text-sm font-semibold text-ink">
+                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-tint">
+                  <Icon name="check" class="h-3 w-3 text-brand-primary" />
+                </span>
+                {item}
+              </li>
+            ))}
+            <li class="mt-2 border-t border-line pt-4 text-xs leading-relaxed text-ink-muted">
+              Het totale consumententarief inclusief btw wordt bekend zodra het toepasselijke btw-tarief is bevestigd. Aanvullend onderzoek of herstelwerkzaamheden worden altijd eerst met u afgestemd.
+            </li>
+            <li class="mt-1 text-xs leading-relaxed text-ink-muted">
+              Onderzoek op locatie en technische rapportage zijn inbegrepen. Eventueel aanvullend onderzoek en eventuele herstelwerkzaamheden vallen buiten dit tarief en worden uitsluitend na overleg uitgevoerd.
+            </li>
+          </ul>
         </div>
 
-        <div class="lg:col-span-7 lg:order-2">
-          <div class="grid grid-cols-2 content-start gap-3.5 sm:grid-cols-3">
-            <a
-              href="/"
-              data-loc-slug="__hq__"
-              class="group flex items-center gap-2.5 rounded-xl border border-gray-100 bg-[#f8fafc] p-3.5 text-sm font-semibold text-ink no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-primary hover:bg-brand-tint/50 hover:shadow-md"
-            >
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-brand-primary shadow-sm transition-colors group-hover:bg-brand-primary group-hover:text-white">
-                <Icon name="mapPin" class="h-4 w-4" />
-              </span>
-              <span class="min-w-0">
-                <span class="block truncate transition-colors group-hover:text-brand-primary">Rotterdam</span>
-                <span class="block text-[11px] font-bold text-brand-primary">Hoofdvestiging</span>
-              </span>
-            </a>
-            {locations.map((location) => (
-              <a
-                href={`/locaties/${location.slug}`}
-                data-loc-slug={location.slug}
-                class="group flex items-center gap-2.5 rounded-xl border border-gray-100 bg-[#f8fafc] p-3.5 text-sm font-semibold text-ink no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-primary hover:bg-brand-tint/50 hover:shadow-md"
-              >
-                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-brand-primary shadow-sm transition-colors group-hover:bg-brand-primary group-hover:text-white">
-                  <Icon name="mapPin" class="h-4 w-4" />
-                </span>
-                <span class="min-w-0 truncate transition-colors group-hover:text-brand-primary">{location.name}</span>
-              </a>
-            ))}
+        <div class="flex flex-col gap-5">
+          <div class="rounded-2xl bg-paper p-7">
+            <h3 class="font-serif text-lg font-bold text-ink">Wat zit er bij elkaar?</h3>
+            <ul class="mt-4 flex flex-col gap-3 text-sm leading-relaxed text-ink-muted">
+              <li class="flex gap-3"><Icon name="search" class="h-4 w-4 shrink-0 text-brand-primary" /> Onderzoek op locatie: de specialist komt naar u toe en onderzoekt de schadeplek.</li>
+              <li class="flex gap-3"><Icon name="fileText" class="h-4 w-4 shrink-0 text-brand-primary" /> Technische rapportage: alle bevindingen, foto's en conclusies in één document.</li>
+              <li class="flex gap-3"><Icon name="clipboard" class="h-4 w-4 shrink-0 text-brand-primary" /> Eventueel aanvullend onderzoek: alleen wanneer dat noodzakelijk is en na afspraak.</li>
+              <li class="flex gap-3"><Icon name="wrench" class="h-4 w-4 shrink-0 text-brand-primary" /> Eventuele herstelwerkzaamheden: wij voeren die niet uit, u ontvangt wel helder hersteladvies.</li>
+            </ul>
           </div>
+          <a href="/kosten" class="group inline-flex items-center gap-2 text-base font-bold text-brand-primary transition-colors hover:text-brand-primary-dark">
+            Lees meer over de kosten en voorwaarden
+            <Icon name="arrowRight" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-12 text-center">
+        <a href="#rapport-aanvragen" class="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-8 py-3.5 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-brand-primary-dark hover:shadow-lg">
+          Onderzoek aanvragen
+          <Icon name="arrowRight" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTIE 7: VERZEKERING -->
+  <section class="bg-paper py-20 lg:py-24">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-start gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+      <div>
+        <span class="eyebrow">Verzekering</span>
+        <h2 class="mt-4 font-serif text-3xl font-bold leading-[1.2] text-ink sm:text-4xl">Een lekkagerapport voor uw verzekering</h2>
+        <div class="mt-6 flex flex-col gap-4 text-base leading-[1.75] text-ink-muted">
+          <p>Bij waterschade kan een schadebehandelaar vragen om onderbouwing van de oorzaak: wanneer de schade is ontstaan, waar het water vandaan komt en wat er is onderzocht. Een technisch rapport legt die bevindingen vast, met meetresultaten en fotodocumentatie die de situatie zorgvuldig documenteren.</p>
+          <p>Verzamelt u zelf alvast gegevens? Dan helpt dat de afhandeling soepel te laten verlopen. Denk aan foto's van de schade, de datum van eerste constatering, eerdere reparaties en correspondentie met betrokken partijen. Neem ook uw polisvoorwaarden door: daar staat welk risico is meeverzekerd en binnen welke termijn u moet melden.</p>
+          <p>Of en hoeveel wordt vergoed, beoordeelt uw verzekeraar altijd op basis van uw polis en persoonlijke omstandigheden. Ons rapport bevat de technische onderbouwing waarmee u die beoordeling kunt ondersteunen. De rol van de verzekeraar blijft de beoordeling van de claim zelf.</p>
+        </div>
+        <a href="/diensten/rapport-voor-verzekering" class="group mt-8 inline-flex items-center gap-2 rounded-xl bg-brand-primary px-6 py-3 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-brand-primary-dark hover:shadow-lg">
+          Lees meer over rapportage voor uw verzekering
+          <Icon name="arrowRight" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </a>
+      </div>
+      <div class="doc-sheet p-8">
+        <p class="text-xs font-bold uppercase tracking-wider text-brand-primary">In uw dossier</p>
+        <ul class="mt-5 flex flex-col gap-4">
+          {['Foto\'s van de vochtplek en de omgeving', 'Datum van eerste constatering', 'Eerdere reparaties en aanpassingen', 'Correspondentie met betrokken partijen', 'Meetresultaten en fotodocumentatie van het onderzoek'].map((item) => (
+            <li class="flex items-start gap-3 text-sm font-semibold leading-relaxed text-ink">
+              <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-tint">
+                <Icon name="check" class="h-3 w-3 text-brand-primary" />
+              </span>
+              {item}
+            </li>
+          ))}
+        </ul>
+        <div class="mt-7 rounded-xl bg-paper p-5 text-sm leading-relaxed text-ink-muted">
+          Tip: meld de schade zo snel mogelijk bij uw verzekeraar en bewaar ook de foto's die u direct na de ontdekking maakte. Dat maakt de beoordeling eenvoudiger.
         </div>
       </div>
     </div>
   </section>
 
+  <!-- SECTIE 8: VOORBEREIDINGSCHECKLIST -->
+  <section class="bg-white py-20 lg:py-24" data-checklist>
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <span class="eyebrow">Voorbereiding</span>
+        <h2 class="mt-4 font-serif text-3xl font-bold leading-[1.2] text-ink sm:text-4xl">Wat kunt u alvast verzamelen?</h2>
+        <p class="mt-5 text-base leading-relaxed text-ink-muted">Hoe beter de situatie is gedocumenteerd, hoe gerichter het onderzoek kan starten. Vink af wat u al heeft.</p>
+      </div>
+
+      <div class="mt-12 rounded-2xl border border-line bg-paper p-6 sm:p-8">
+        <div class="mb-6 flex items-center justify-between gap-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">Voortgang</span>
+          <span class="text-sm font-bold text-ink" data-checklist-progress>0 van {checklistItems.length}</span>
+        </div>
+        <div class="h-1.5 overflow-hidden rounded-full bg-line">
+          <div class="h-full w-0 rounded-full bg-brand-primary transition-all duration-300" data-checklist-bar></div>
+        </div>
+        <ul class="mt-6 flex flex-col gap-2.5">
+          {checklistItems.map((item) => (
+            <li>
+              <label class="group flex cursor-pointer items-center gap-3 rounded-xl border-2 border-transparent bg-white px-4 py-3 transition-all hover:border-brand-primary/40">
+                <input type="checkbox" data-checklist-item class="h-4.5 w-4.5 shrink-0 rounded border-gray-300 text-brand-primary focus:ring-brand-primary" />
+                <span class="text-sm font-semibold text-ink">{item}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
+        <button type="button" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand-primary transition-colors hover:text-brand-primary-dark" data-checklist-print>
+          <Icon name="print" class="h-4 w-4" />
+          Checklist afdrukken
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTIE 9: WERKGEBIED -->
+  <section class="bg-paper py-20 lg:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center">
+        <span class="eyebrow">Werkgebied</span>
+        <h2 class="mt-4 font-serif text-3xl font-bold leading-[1.2] text-ink sm:text-4xl">Lekonderzoek in Rotterdam en omgeving</h2>
+        <p class="mt-5 text-base leading-relaxed text-ink-muted">Wij onderzoeken lekkages in heel Rotterdam en de omliggende gemeenten: van appartementencomplexen en bovenwoningen tot portiek- en huurwoningen, bedrijfspanden en woningen met meerdere verdiepingen.</p>
+      </div>
+
+      <div class="mt-12 flex flex-wrap justify-center gap-2.5">
+        {['Rotterdam', 'Schiedam', 'Vlaardingen', 'Spijkenisse', 'Capelle aan den IJssel', 'Ridderkerk', 'Barendrecht', 'Dordrecht', 'Delft', 'Den Haag', 'Zoetermeer', 'Gouda', 'Maassluis', 'Hoogvliet', 'Papendrecht'].map((name) => (
+          <span class="rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-ink">{name}</span>
+        ))}
+      </div>
+
+      <div class="mt-12 text-center">
+        <a href="/werkgebied" class="group inline-flex items-center gap-2 text-base font-bold text-brand-primary transition-colors hover:text-brand-primary-dark">
+          Bekijk ons werkgebied
+          <Icon name="arrowRight" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTIE 10: FAQ -->
+  <section class="bg-white py-20 lg:py-24">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <span class="eyebrow">Veelgestelde vragen</span>
+        <h2 class="mt-4 font-serif text-3xl font-bold leading-[1.2] text-ink sm:text-4xl">Antwoorden op uw vragen</h2>
+      </div>
+      <div class="mt-12 flex flex-col gap-3" data-faq-list>
+        {faqs.map((faq) => (
+          <details class="group rounded-2xl border border-line bg-paper p-6 transition-all duration-300 hover:border-brand-primary/40 open:border-brand-primary/40">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-ink">
+              {faq.q}
+              <Icon name="chevronDown" class="h-5 w-5 shrink-0 text-brand-primary transition-transform duration-300 group-open:rotate-180" />
+            </summary>
+            <p class="mt-4 text-sm leading-[1.75] text-ink-muted">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTIE 11: KENNISBANK -->
   {latestPosts.length > 0 && (
-    <section class="bg-brand-tint/50 py-20">
+    <section class="bg-paper py-20 lg:py-24">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">Blog</span>
-            <h2 class="mt-3 text-3xl font-extrabold leading-[1.2] text-ink sm:text-4xl">Uit ons blog</h2>
+            <span class="eyebrow">Kennisbank</span>
+            <h2 class="mt-4 font-serif text-3xl font-bold leading-[1.2] text-ink sm:text-4xl">Praktische informatie over lekkagerapporten</h2>
           </div>
-          <a href="/blog" class="flex items-center gap-2 text-sm font-bold text-brand-primary transition-colors hover:text-brand-dark">
+          <a href="/blog" class="flex items-center gap-2 text-sm font-bold text-brand-primary transition-colors hover:text-brand-primary-dark">
             Alle artikelen
             <Icon name="arrowRight" class="h-4 w-4" />
           </a>
@@ -248,10 +501,20 @@ const mapPins = [
         <ul class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
           {latestPosts.map((post) => (
             <li>
-              <a href={`/blog/${post.slug}`} class="group flex h-full flex-col rounded-2xl border border-ink/10 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-                <time datetime={post.data.pubDate.toISOString()} class="text-xs font-semibold uppercase tracking-wider text-ink-muted">{dateFormatter.format(post.data.pubDate)}</time>
-                <h3 class="mt-3 text-lg font-bold leading-snug text-ink">{post.data.title}</h3>
-                <p class="mt-3 text-sm leading-relaxed text-ink-muted">{post.data.description}</p>
+              <a href={`/blog/${post.slug}`} class="group flex h-full flex-col rounded-2xl border border-line border-t-4 border-t-brand-primary bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-full bg-brand-tint px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-primary">{post.data.category}</span>
+                  <span class="text-xs font-medium text-ink-muted">{readingTime(post)}</span>
+                </div>
+                <h3 class="mt-4 font-serif text-lg font-bold leading-snug text-ink">{post.data.title}</h3>
+                <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-muted line-clamp-3">{post.data.description}</p>
+                <span class="mt-5 flex items-center justify-between border-t border-line pt-4">
+                  <time datetime={post.data.pubDate.toISOString()} class="text-xs font-semibold text-ink-muted">{dateFormatter.format(post.data.pubDate)}</time>
+                  <span class="flex items-center gap-1 text-sm font-bold text-brand-primary">
+                    Lees verder
+                    <Icon name="arrowRight" class="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </span>
               </a>
             </li>
           ))}
@@ -259,44 +522,67 @@ const mapPins = [
       </div>
     </section>
   )}
+
+  <!-- SECTIE 12: AFSLUITENDE CTA -->
+  <section class="bg-brand-dark py-20 text-white lg:py-24">
+    <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+      <h2 class="font-serif text-3xl font-bold leading-[1.2] sm:text-4xl">Duidelijkheid over uw lekkage begint met goed onderzoek.</h2>
+      <p class="mt-5 text-lg leading-relaxed text-slate-300">Vertel ons kort wat er speelt. Wij bespreken welke vorm van onderzoek en rapportage bij uw situatie past.</p>
+      <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a href="#rapport-aanvragen" class="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-8 py-3.5 text-base font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:bg-brand-primary-dark hover:shadow-xl">
+          Rapport aanvragen
+          <Icon name="arrowRight" class="h-4 w-4" />
+        </a>
+        <a href={company.phoneLink} class="inline-flex items-center gap-2 rounded-xl border-2 border-white/25 px-8 py-3.5 text-base font-bold text-white transition-all hover:border-white hover:bg-white/10">
+          <Icon name="phone" class="h-4 w-4" />
+          Direct bellen
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </Layout>
 
 <style>
-  .wg-pin .wg-dot {
-    transition: transform 180ms ease;
-  }
-
-  .wg-pin.is-highlighted .wg-dot {
-    transform: scale(1.5);
-  }
-
-  .wg-pin.is-highlighted .wg-tag {
-    background: #0B2447;
-    color: #fff;
+  .doc-sheet {
+    transition: box-shadow 300ms ease;
   }
 </style>
 
 <script>
-  const pins = document.querySelectorAll<HTMLElement>('[data-map-pin]');
-  const cards = document.querySelectorAll<HTMLElement>('[data-loc-slug]');
+  const docButtons = document.querySelectorAll<HTMLButtonElement>('[data-doc-button]');
+  const docPanels = document.querySelectorAll<HTMLElement>('[data-doc-panel]');
 
-  const setHighlight = (slug: string, on: boolean) => {
-    pins.forEach((pin) => {
-      if (pin.dataset.mapPin !== slug) return;
-      pin.style.zIndex = on ? '20' : '';
-      pin.classList.toggle('is-highlighted', on);
+  const setDocActive = (index: string) => {
+    docButtons.forEach((button) => {
+      const isActive = button.dataset.docIndex === index;
+      button.classList.toggle('border-brand-primary', isActive);
+      button.classList.toggle('bg-brand-tint/50', isActive);
+    });
+    docPanels.forEach((panel) => {
+      panel.classList.toggle('hidden', panel.dataset.docIndex !== index);
     });
   };
 
-  cards.forEach((card) => {
-    const slug = card.dataset.locSlug ?? '';
-    card.addEventListener('mouseenter', () => setHighlight(slug, true));
-    card.addEventListener('mouseleave', () => setHighlight(slug, false));
+  docButtons.forEach((button) => {
+    button.addEventListener('click', () => setDocActive(button.dataset.docIndex ?? '0'));
   });
+  setDocActive('0');
 
-  pins.forEach((pin) => {
-    const slug = pin.dataset.mapPin ?? '';
-    pin.addEventListener('mouseenter', () => setHighlight(slug, true));
-    pin.addEventListener('mouseleave', () => setHighlight(slug, false));
-  });
+  const checklistItems = document.querySelectorAll<HTMLInputElement>('[data-checklist-item]');
+  const checklistBar = document.querySelector<HTMLElement>('[data-checklist-bar]');
+  const checklistProgress = document.querySelector<HTMLElement>('[data-checklist-progress]');
+
+  const updateChecklist = () => {
+    const total = checklistItems.length;
+    const checked = Array.from(checklistItems).filter((item) => item.checked).length;
+    if (checklistBar) checklistBar.style.width = `${total ? (checked / total) * 100 : 0}%`;
+    if (checklistProgress) checklistProgress.textContent = `${checked} van ${total}`;
+  };
+
+  checklistItems.forEach((item) => item.addEventListener('change', updateChecklist));
+  updateChecklist();
+
+  document.querySelector<HTMLButtonElement>('[data-checklist-print]')?.addEventListener('click', () => window.print());
 </script>

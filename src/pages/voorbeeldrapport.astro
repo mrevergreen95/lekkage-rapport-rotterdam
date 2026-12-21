@@ -1,0 +1,176 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.astro';
+import { company } from '@/lib/data';
+
+const secties = [
+  {
+    nr: '01', id: 'onderzoeksgegevens', title: 'Onderzoeksgegevens',
+    intro: 'Elke rapportage begint met de feitelijke gegevens van het onderzoek: waar en wanneer het plaatsvond en welke opdracht eraan ten grondslag ligt.',
+    body: '<p>In dit onderdeel leggen we de onderzoeksgegevens vast: het adres van het pand, de datum van het onderzoek, de opdrachtgever en de aanleiding van het onderzoek. Ook staat hier welke ruimtes zijn onderzocht en onder welke omstandigheden de metingen plaatsvonden.</p><p>Zo kan iedereen die het rapport later leest — een schadebehandelaar, bestuur of technicus — direct zien op basis van welke gegevens de conclusies zijn opgesteld.</p>',
+  },
+  {
+    nr: '02', id: 'aanleiding', title: 'Aanleiding en schadebeeld',
+    intro: 'De vochtplek in het plafond onder de badkamer is de aanleiding voor dit fictieve voorbeeldonderzoek.',
+    body: '<p><strong>Waarneming:</strong> de bewoner constateerde begin december een vochtplek in het plafond van de woonkamer, direct onder de badkamer. De plek groeide in drie weken van een muntje naar ongeveer 30 centimeter doorsnee.</p><p><strong>Vermoeden:</strong> de bewoner vermoedde een lekkage van de douche of het afvoerputje. Een vermoeden is geen bevestiging: daarom startte het onderzoek zonder aannames over de oorzaak.</p><p>Het schadebeeld wordt vastgelegd met fotodocumentatie van de plek, de omgeving en de plafondconstructie, inclusief de datum van eerste constatering.</p>',
+  },
+  {
+    nr: '03', id: 'onderzoeksmethoden', title: 'Onderzoeksmethoden',
+    intro: 'Welke technieken zijn ingezet en waarom: de onderbouwing van de onderzoeksopzet.',
+    body: '<p>Voor dit voorbeeldonderzoek zijn drie methoden gecombineerd:</p><ul><li><strong>Vochtmeting</strong> van het plafond en de omliggende muuroppervlakken, om de uitbreiding van het vocht in kaart te brengen.</li><li><strong>Thermografisch onderzoek</strong> met de FLUKE TiS55+ van het plafond en de badkamervloer erboven, om temperatuurafwijkingen te vinden die wijzen op vocht of leidinglekkage.</li><li><strong>Endoscopische inspectie</strong> via een kleine toegangsopening, om de binnenzijde van de plafondconstructie te bekijken.</li></ul><p>Per methode staat in het rapport waarom deze is gekozen en wat de beperkingen zijn. Dat maakt het rapport niet alleen bewijsbaar, maar ook uitlegbaar.</p>',
+  },
+  {
+    nr: '04', id: 'meetbevindingen', title: 'Meetbevindingen',
+    intro: 'De meetresultaten in overzichtelijke tabellen, met toelichting op de betekenis.',
+    body: '<p>De vochtmetingen lieten het volgende beeld zien (fictieve voorbeeldwaarden):</p><table class="rapport-tabel"><thead><tr><th>Meetpunt</th><th>Locatie</th><th>Vochtwaarde</th><th>Beoordeling</th></tr></thead><tbody><tr><td>MP-1</td><td>Plafond, centrum vochtplek</td><td>62%</td><td>Ernstig vochtbelast</td></tr><tr><td>MP-2</td><td>Plafond, 50 cm vanaf plek</td><td>28%</td><td>Verhoogd</td></tr><tr><td>MP-3</td><td>Plafond, 100 cm vanaf plek</td><td>11%</td><td>Normaal</td></tr><tr><td>MP-4</td><td>Badkamervloer bij douche</td><td>34%</td><td>Verhoogd</td></tr></tbody></table><p>Het vocht nam van het midden van de plek naar buiten af, en de badkamervloer bij de douche was eveneens verhoogd. Dat gaf richting aan de analyse.</p>',
+  },
+  {
+    nr: '05', id: 'visuele-documentatie', title: 'Visuele documentatie',
+    intro: 'Fotoregistratie met genummerde opnames en korte toelichtingen.',
+    body: '<p>Bij het onderzoek hoort een zorgvuldige fotoregistratie. In het voorbeeld staat elke foto genummerd in het rapport, met locatie, richting en een korte beschrijving:</p><ul><li><strong>Foto 01</strong> — overzicht plafond met vochtplek, genomen vanuit de woonkamer, richting noord.</li><li><strong>Foto 02</strong> — detailopname van de rand van de plek na afstelling van de belichting.</li><li><strong>Foto 03</strong> — badkamervloer met afvoer van de douche, vóór de endoscopische inspectie.</li><li><strong>Foto 04</strong> — binnenzijde plafondconstructie via de inspectieopening.</li></ul><p>Deze documentatie maakt de bevindingen controleerbaar, ook voor iemand die niet bij het onderzoek was.</p>',
+  },
+  {
+    nr: '06', id: 'analyse', title: 'Analyse van de mogelijke oorzaak',
+    intro: 'Het onderscheid tussen waarneming, vermoeden en bevestigde oorzaak is de kern van elke analyse.',
+    body: '<p><strong>Bevestigde bevinding:</strong> de vochtwaarden en de endoscopische inspectie toonden vocht in de plafondconstructie direct onder de douche-afvoer, met sporen van kalkafzetting op de afvoerbuis.</p><p><strong>Technisch bevestigde oorzaak (in dit voorbeeld):</strong> de afvoerleiding van de douche lekt bij de mantelbuis. Kalkafzettingen op de plek van het lek komen overeen met langzaam lekkend afvoerwater, geen leidinglekkage onder druk.</p><p><strong>Vermoeden dat aanvullende controle behoeft:</strong> of de tegelvoegen in de douche de lekkage in stand houden of verergeren. Hierover adviseert het rapport een gerichte controle van de afdichting na herstel van de afvoer.</p>',
+  },
+  {
+    nr: '07', id: 'conclusie', title: 'Technische conclusie',
+    intro: 'De conclusie in begrijpelijke taal, met daarin wat wél en wat nog niet vaststaat.',
+    body: '<p>Op basis van de uitgevoerde metingen en inspectie is de oorzaak van de vochtplek in het plafond technisch vastgesteld: een lekkage van de afvoerleiding van de douche bij de mantelbuis. De vochtverspreiding in het plafond is beperkt gebleven tot de plafondconstructie onder de badkamer.</p><p>De toestand van de tegelvoegen in de douche is onderdeel van het vermoeden en niet bevestigd door dit onderzoek. Daarom noemt het rapport dit als aandachtspunt bij het herstel, niet als oorzaak.</p>',
+  },
+  {
+    nr: '08', id: 'vervolgstappen', title: 'Aanbevolen vervolgstappen',
+    intro: 'Wat er na het onderzoek praktisch gedaan kan worden, in de juiste volgorde.',
+    body: '<ul><li><strong>Herstel van de afvoerleiding</strong> door een installateur, conform het gevonden lekpunt.</li><li><strong>Controle van de afdichting</strong> van de douche na het herstel, zodat het vermoeden uit de analyse wordt uitgesloten of bevestigd.</li><li><strong>Drogen en beoordelen</strong> van de plafondconstructie voordat het plafond wordt hersteld.</li><li><strong>Herstel van het plafond</strong> pas nadat de constructie is gedroogd, met foto-documentatie van de eindtoestand.</li></ul><p>Bij onzekerheid over de droging adviseert het rapport een vochtmeting vóór het sluiten van het plafond. Zo voorkomt u dat schade zich achter een nieuwe afwerking voortzet.</p>',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: 'Is dit een echt rapport?', acceptedAnswer: { '@type': 'Answer', text: 'Nee, dit is een fictief voorbeeld ter illustratie van de opbouw en inhoud van een technisch lekkagerapport. Alle gegevens, waarden en bevindingen zijn verzonnen.' } },
+    { '@type': 'Question', name: 'Wat betekent het verschil tussen waarneming, vermoeden en bevestigde oorzaak?', acceptedAnswer: { '@type': 'Answer', text: 'Een waarneming is wat u ziet of meet. Een vermoeden is een nog niet bewezen verklaring. Een bevestigde oorzaak is technisch onderbouwd met metingen en inspectie. In het rapport maken wij dit onderscheid altijd expliciet.' } },
+  ],
+};
+---
+
+<Layout
+  title="Voorbeeld lekkagerapport | Lekkage Rapport Rotterdam"
+  description="Bekijk een voorbeeld van een technisch lekkagerapport: bevindingen, meetresultaten, fotodocumentatie en conclusie. Vraag uw eigen onderzoek aan in Rotterdam."
+  keywords="voorbeeld lekkagerapport, lekkagerapport example, schaderapport lekkage, technisch lekdetectierapport, waterschade rapport"
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <section class="bg-paper py-14 sm:py-18">
+    <div class="mx-auto max-w-4xl px-4 text-center sm:px-6">
+      <span class="eyebrow">Voorbeeldrapport</span>
+      <h1 class="mt-4 font-serif text-3xl font-bold leading-[1.2] text-ink sm:text-5xl">Bekijk een voorbeeld van een lekkagerapport</h1>
+      <p class="mt-5 text-lg leading-[1.7] text-ink-muted">Hoe ziet een technisch lekkagerapport er in de praktijk uit? Doorloopt hieronder alle acht onderdelen aan de hand van een fictieve situatie: een vochtplek in het plafond onder een badkamer.</p>
+      <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <button type="button" class="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-6 py-3 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-brand-primary-dark hover:shadow-lg" data-print-report>
+          <Icon name="print" class="h-4 w-4" />
+          Voorbeeld afdrukken
+        </button>
+        <a href="/#rapport-aanvragen" class="inline-flex items-center gap-2 rounded-xl border-2 border-brand-primary px-6 py-3 text-sm font-bold text-brand-primary transition-all hover:bg-brand-primary hover:text-white">
+          Eigen onderzoek aanvragen
+          <Icon name="arrowRight" class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="doc-sheet p-7 sm:p-12">
+      <div class="rounded-xl border-2 border-dashed border-brand-primary/50 bg-brand-tint/60 px-5 py-3 text-center text-sm font-bold text-brand-primary">
+        Fictief voorbeeld – uitsluitend ter illustratie
+      </div>
+
+      <div class="mt-8 flex items-center justify-between border-b border-line pb-6">
+        <span class="flex items-center gap-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-deep">
+            <Icon name="droplet" class="h-5 w-5 text-brand-tint" />
+          </span>
+          <span class="font-serif text-lg font-bold text-ink">Lekkage Rapport Rotterdam</span>
+        </span>
+        <span class="text-right text-xs leading-relaxed text-ink-muted">
+          Technisch Lekdetectierapport<br />
+          Rapportnummer: LRR-2025-0147 (fictief)
+        </span>
+      </div>
+
+      <nav class="mt-8 rounded-xl border border-line bg-paper p-5" aria-label="Inhoudsopgave">
+        <p class="text-xs font-bold uppercase tracking-wider text-brand-primary">Inhoudsopgave</p>
+        <ol class="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+          {secties.map((sectie) => (
+            <li>
+              <a href={`#${sectie.id}`} class="flex items-center gap-2.5 text-sm font-semibold text-ink-muted no-underline transition-colors hover:text-brand-primary">
+                <span class="doc-number">{sectie.nr}</span>
+                {sectie.title}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      {secties.map((sectie) => (
+        <article id={sectie.id} class="mt-12 scroll-mt-24">
+          <div class="flex items-center gap-3">
+            <span class="doc-number">{sectie.nr}</span>
+            <h2 class="font-serif text-2xl font-bold text-ink">{sectie.title}</h2>
+          </div>
+          <p class="mt-4 text-base font-semibold leading-[1.7] text-ink">{sectie.intro}</p>
+          <div class="report-body mt-4 text-[15px] leading-[1.8] text-ink-muted" set:html={sectie.body} />
+        </article>
+      ))}
+
+      <div class="mt-12 rounded-xl border-2 border-dashed border-brand-primary/50 bg-brand-tint/60 px-5 py-3 text-center text-sm font-bold text-brand-primary print-label-hidden">
+        Fictief voorbeeld – uitsluitend ter illustratie
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <button type="button" class="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-6 py-3 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-brand-primary-dark hover:shadow-lg" data-print-report>
+        <Icon name="print" class="h-4 w-4" />
+        Voorbeeld afdrukken
+      </button>
+      <a href="/#rapport-aanvragen" class="inline-flex items-center gap-2 rounded-xl border-2 border-brand-primary px-6 py-3 text-sm font-bold text-brand-primary transition-all hover:bg-brand-primary hover:text-white">
+        Eigen onderzoek aanvragen
+        <Icon name="arrowRight" class="h-4 w-4" />
+      </a>
+    </div>
+  </section>
+
+  <style>
+    .report-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.875rem;
+    }
+    .report-body th {
+      background: #E6F3ED;
+      color: #103C40;
+      text-align: left;
+      font-weight: 700;
+      padding: 0.625rem 0.875rem;
+      border: 1px solid #DCE6E2;
+    }
+    .report-body td {
+      padding: 0.625rem 0.875rem;
+      border: 1px solid #DCE6E2;
+      color: #172C30;
+    }
+    .report-body strong {
+      color: #172C30;
+      font-weight: 700;
+    }
+  </style>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-print-report]').forEach((button) => {
+      button.addEventListener('click', () => window.print());
+    });
+  </script>
+</Layout>

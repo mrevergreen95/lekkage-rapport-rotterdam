@@ -6,52 +6,60 @@ import { company } from '@/lib/data';
 ---
 
 <Layout
-  title="Contact | Lekkage Opsporen Rotterdam"
-  description="Neem contact op met Lekkage Opsporen Rotterdam voor lekdetectie. Bel, app of vul het officiële aanvraagformulier in. Wij reageren op werkdagen."
+  title="Contact | Lekkage Rapport Rotterdam"
+  description="Neem contact op met Lekkage Rapport Rotterdam over lekkageonderzoek en rapportage. Bel, app of vraag direct een onderzoek aan in Rotterdam."
+  keywords="contact lekkagerapport, lekdetectie bellen Rotterdam, lekkage onderzoek aanvragen, rapport aanvragen Rotterdam"
 >
-  <section class="bg-brand-tint/50 py-16 sm:py-20">
+  <section class="bg-paper py-14 sm:py-18">
     <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
-      <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">Contact</span>
-      <h1 class="mt-3 text-3xl font-extrabold leading-[1.2] text-ink sm:text-5xl">Neem contact met ons op</h1>
-      <p class="mt-5 text-lg leading-relaxed text-ink-muted">Heeft u een lekkage of twijfelt u over de oorzaak? Bel, app of vul het aanvraagformulier in, dan denken wij met u mee.</p>
+      <span class="eyebrow">Contact</span>
+      <h1 class="mt-4 font-serif text-3xl font-bold leading-[1.2] text-ink sm:text-5xl">Vertel ons wat er speelt</h1>
+      <p class="mt-5 text-lg leading-[1.7] text-ink-muted">Heeft u een vraag over een lekkagerapport of de mogelijkheden van technisch onderzoek? Bel, app of start de aanvraag hieronder.</p>
     </div>
   </section>
 
-  <section class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.2fr] lg:px-8">
+  <section class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.2fr] lg:px-8">
     <div class="flex flex-col gap-4">
-      <a href={company.phoneLink} class="flex items-center gap-4 rounded-2xl border border-ink/10 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
-        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-brand-dark"><Icon name="phone" class="h-5 w-5" /></span>
+      <a href={company.phoneLink} class="flex items-center gap-4 rounded-2xl border border-line bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-tint text-brand-primary"><Icon name="phone" class="h-5 w-5" /></span>
         <span>
           <span class="block text-sm font-semibold text-ink-muted">Bel ons</span>
           <span class="block text-lg font-bold text-ink">{company.phone}</span>
         </span>
       </a>
-      <a href={company.whatsapp} target="_blank" rel="noopener" class="btn-whatsapp flex items-center gap-4 rounded-2xl border border-ink/10 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+      <a href={company.whatsapp} target="_blank" rel="noopener" class="btn-whatsapp flex items-center gap-4 rounded-2xl border border-line bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
         <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-success text-white"><Icon name="whatsapp" class="h-5 w-5" /></span>
         <span>
           <span class="block text-sm font-semibold text-ink-muted">WhatsApp</span>
           <span class="block text-lg font-bold text-ink">Stuur een bericht</span>
         </span>
       </a>
-      <button type="button" data-contact-message="true" class="flex items-center gap-4 rounded-2xl border border-ink/10 bg-white p-6 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
-        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-primary text-white"><Icon name="mail" class="h-5 w-5" /></span>
+      <button type="button" data-contact-message="true" class="flex items-center gap-4 rounded-2xl border border-line bg-white p-6 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-deep text-white"><Icon name="mail" class="h-5 w-5" /></span>
         <span>
-          <span class="block text-sm font-semibold text-ink-muted">Stuur een bericht via onze website</span>
+          <span class="block text-sm font-semibold text-ink-muted">Online contactformulier</span>
           <span class="block text-lg font-bold text-ink">{company.email}</span>
         </span>
       </button>
-      <div class="flex items-center gap-4 rounded-2xl border border-ink/10 bg-white p-6 shadow-sm">
+      <div class="flex items-center gap-4 rounded-2xl border border-line bg-white p-6 shadow-sm">
         <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-tint text-brand-primary"><Icon name="clock" class="h-5 w-5" /></span>
         <span>
           <span class="block text-sm font-semibold text-ink-muted">Bereikbaar</span>
           <span class="block text-base font-bold text-ink">Ma t/m vr 08:00 - 18:00, za 09:00 - 13:00</span>
         </span>
       </div>
+      <div class="flex items-center gap-4 rounded-2xl border border-line bg-white p-6 shadow-sm">
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-tint text-brand-primary"><Icon name="mapPin" class="h-5 w-5" /></span>
+        <span>
+          <span class="block text-sm font-semibold text-ink-muted">Werkgebied</span>
+          <span class="block text-base font-bold text-ink">Rotterdam en omgeving</span>
+        </span>
+      </div>
     </div>
 
-    <div class="rounded-2xl border border-ink/10 bg-white p-8 shadow-xl sm:p-10">
-      <h2 class="text-2xl font-extrabold text-ink">Lekdetectie aanvragen</h2>
-      <p class="mt-2 text-sm text-ink-muted">Vul de aanvraag in, wij nemen telefonisch contact met u op.</p>
+    <div class="rounded-2xl border border-line bg-white p-8 shadow-xl sm:p-10" id="rapport-aanvragen">
+      <h2 class="font-serif text-2xl font-bold text-ink">Rapport aanvragen</h2>
+      <p class="mt-2 text-sm text-ink-muted">Beantwoord enkele korte vragen. Wij nemen telefonisch contact met u op om uw situatie te bespreken.</p>
       <div class="mt-8">
         <LeadForm />
       </div>

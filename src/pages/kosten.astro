@@ -1,0 +1,93 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.astro';
+import { company } from '@/lib/data';
+---
+
+<Layout
+  title="Kosten lekkagerapport | Lekkage Rapport Rotterdam"
+  description="Wat kost een lekkagerapport? Vast tarief van €395,- excl. btw: maximaal drie uur lekdetectie, vochtmeting en technische rapportage. Vraag aan in Rotterdam."
+  keywords="kosten lekkagerapport, prijs lekdetectie, lekkage onderzoek tarief, lekkagerapport kosten, lekdetectie prijs Rotterdam"
+>
+  <section class="bg-paper py-14 sm:py-18">
+    <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+      <span class="eyebrow">Kosten</span>
+      <h1 class="mt-4 font-serif text-3xl font-bold leading-[1.2] text-ink sm:text-5xl">Wat kost een lekkagerapport?</h1>
+      <p class="mt-5 text-lg leading-[1.7] text-ink-muted">Wij werken met een vast basistarief, zodat u vooraf weet waar u aan toe bent. Geen verrassingen achteraf.</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="overflow-hidden rounded-2xl border border-line bg-white shadow-lg">
+      <div class="border-b border-line bg-brand-deep p-8 text-white sm:p-10">
+        <p class="text-xs font-bold uppercase tracking-wider text-brand-tint">Basistarief onderzoek op locatie</p>
+        <p class="mt-3 flex items-baseline gap-3">
+          <span class="font-serif text-6xl font-bold">€395,-</span>
+          <span class="text-base text-slate-300">exclusief btw</span>
+        </p>
+      </div>
+      <div class="p-8 sm:p-10">
+        <h2 class="font-serif text-xl font-bold text-ink">Inbegrepen in het basistarief</h2>
+        <ul class="mt-5 flex flex-col gap-3">
+          {['Maximaal drie uur lekdetectie op locatie', 'Vochtmeting van de schadeplek en omliggende constructie', 'Technische rapportage met bevindingen, meetresultaten en fotodocumentatie'].map((item) => (
+            <li class="flex items-start gap-3 text-sm font-semibold leading-relaxed text-ink">
+              <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-tint">
+                <Icon name="check" class="h-3 w-3 text-brand-primary" />
+              </span>
+              {item}
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 rounded-xl bg-paper p-5 text-xs leading-relaxed text-ink-muted">
+          Het totale consumententarief inclusief btw presenteren wij prominent zodra het toepasselijke btw-tarief is bevestigd. Tot die tijd vermelden wij uitsluitend het bevestigde basistarief exclusief btw.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <div class="rounded-2xl border border-line bg-white p-7 shadow-sm">
+        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-tint text-brand-primary">
+          <Icon name="search" class="h-5 w-5" />
+        </span>
+        <h2 class="mt-4 font-serif text-lg font-bold text-ink">Onderzoek op locatie</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">De specialist komt naar uw pand en onderzoekt de schadeplek met de methode die uw situatie vraagt. Dit is volledig inbegrepen in het basistarief, tot maximaal drie uur.</p>
+      </div>
+      <div class="rounded-2xl border border-line bg-white p-7 shadow-sm">
+        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-tint text-brand-primary">
+          <Icon name="fileText" class="h-5 w-5" />
+        </span>
+        <h2 class="mt-4 font-serif text-lg font-bold text-ink">Technische rapportage</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">U ontvangt een technisch rapport met bevindingen, meetresultaten, fotodocumentatie en conclusie. Ook dit is inbegrepen: u krijgt dus geen los onderzoek zonder documentatie.</p>
+      </div>
+      <div class="rounded-2xl border border-line bg-white p-7 shadow-sm">
+        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-tint text-brand-primary">
+          <Icon name="clipboard" class="h-5 w-5" />
+        </span>
+        <h2 class="mt-4 font-serif text-lg font-bold text-ink">Eventueel aanvullend onderzoek</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">Soms vraagt een situatie om meer dan drie uur onderzoek of een aanvullende methode. Dit gebeurt uitsluitend na uw voorafgaande toestemming, met een duidelijke prijsafspraak.</p>
+      </div>
+      <div class="rounded-2xl border border-line bg-white p-7 shadow-sm">
+        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-tint text-brand-primary">
+          <Icon name="wrench" class="h-5 w-5" />
+        </span>
+        <h2 class="mt-4 font-serif text-lg font-bold text-ink">Eventuele herstelwerkzaamheden</h2>
+        <p class="mt-2 text-sm leading-relaxed text-ink-muted">Wij voeren geen herstelwerkzaamheden uit. U ontvangt wel een helder hersteladvies, zodat uw installateur of aannemer direct aan de slag kan.</p>
+      </div>
+    </div>
+
+    <div class="mt-12 rounded-2xl bg-brand-dark p-8 text-center text-white sm:p-12">
+      <h2 class="font-serif text-2xl font-bold sm:text-3xl">Heldere prijs, helder rapport</h2>
+      <p class="mt-3 text-base leading-relaxed text-slate-300">Vraag een onderzoek aan en bespreek de mogelijkheden voor uw situatie.</p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="/#rapport-aanvragen" class="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-7 py-3 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-brand-primary-dark">
+          Onderzoek aanvragen
+          <Icon name="arrowRight" class="h-4 w-4" />
+        </a>
+        <a href={company.phoneLink} class="inline-flex items-center gap-2 rounded-xl border-2 border-white/25 px-7 py-3 text-sm font-bold text-white transition-all hover:border-white hover:bg-white/10">
+          <Icon name="phone" class="h-4 w-4" />
+          Direct bellen
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -7,23 +7,30 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['"Source Serif 4"', 'Georgia', 'serif'],
       },
       colors: {
         brand: {
-          primary: '#0B2447',
-          'primary-dark': '#081a35',
-          dark: '#040F1F',
-          deep: '#06172f',
-          tint: '#E8EEF7',
+          primary: '#08785E',
+          'primary-dark': '#066149',
+          dark: '#092D30',
+          deep: '#103C40',
+          tint: '#E6F3ED',
         },
+        petrol: {
+          DEFAULT: '#103C40',
+          dark: '#092D30',
+        },
+        paper: '#F8FAF7',
         ink: {
-          DEFAULT: '#0F172A',
-          muted: '#475569',
+          DEFAULT: '#172C30',
+          muted: '#526568',
         },
-        success: { DEFAULT: '#16A34A', tint: '#DCFCE7' },
-        warning: { DEFAULT: '#D97706', tint: '#FEF3C7' },
-        error: { DEFAULT: '#DC2626', tint: '#FEE2E2' },
+        line: '#DCE6E2',
+        success: { DEFAULT: '#08785E', tint: '#E6F3ED' },
+        warning: { DEFAULT: '#B45309', tint: '#FEF3C7' },
+        error: { DEFAULT: '#C0392B', tint: '#FDECEA' },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
@@ -47,9 +54,9 @@ export default {
           foreground: 'hsl(var(--muted-foreground))',
         },
         accent: {
-          DEFAULT: '#FF7B00',
-          dark: '#E06A00',
-          tint: '#FFF1E3',
+          DEFAULT: '#08785E',
+          dark: '#066149',
+          tint: '#E6F3ED',
           foreground: 'hsl(var(--accent-foreground))',
         },
         destructive: {

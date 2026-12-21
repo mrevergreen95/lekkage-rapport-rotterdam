@@ -9,11 +9,17 @@ export async function GET() {
       title: post.data.title,
       description: post.data.description,
       pubDate: post.data.pubDate.toISOString(),
-      heroImage: post.data.heroImage ?? '/images/hero-rotterdam.jpg',
+      category: post.data.category,
+      readingTime: readingTimeOf(post.body),
       url: `${company.domain}/blog/${post.slug}`,
     }));
 
   return new Response(JSON.stringify(posts), {
     headers: { 'Content-Type': 'application/json' },
   });
+}
+
+function readingTimeOf(body?: string): string {
+  const words = (body ?? '').trim().split(/\s+/).filter(Boolean).length;
+  return `${Math.max(3, Math.round(words / 220))} min leestijd`;
 }

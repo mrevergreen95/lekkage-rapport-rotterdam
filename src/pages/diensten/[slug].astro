@@ -1,71 +1,207 @@
 ---
-import ServicePageLayout from '@/layouts/ServicePageLayout.astro';
+import Layout from '@/layouts/Layout.astro';
 import Icon from '@/components/Icon.astro';
+import LeadForm from '@/components/LeadForm.astro';
 import ContentSections from '@/components/ContentSections.astro';
-import { company, serviceCategories, services } from '@/lib/data';
-import { serviceContent } from '@/lib/content/services';
+import { company, services } from '@/lib/data';
+import { servicePages } from '@/lib/content/services';
 
 export function getStaticPaths() {
-  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+  return services.map((service) => ({ params: { slug: service.slug }, props: { slug: service.slug } }));
 }
 
-const { service } = Astro.props;
-const category = serviceCategories.find((item) => item.slug === service.category);
-const content = serviceContent[service.slug];
+interface Props {
+  slug: string;
+}
 
-const steps = [
-  { title: 'Intake en beoordeling', text: 'We bespreken uw situatie en de symptomen die u ziet of ruikt, zodat we gericht kunnen beginnen.' },
-  { title: 'Niet-destructief onderzoek', text: 'Met infrarood, traceergas, ultrasone meting of endoscopie zoeken we de bron zonder onnodig open te breken.' },
-  { title: 'Rapport en advies', text: 'U ontvangt de bevindingen, de meetresultaten en een helder advies over de vervolgstap.' },
-];
+const { slug } = Astro.props;
+const content = servicePages[slug as keyof typeof servicePages];
+const related = services.filter((service) => service.slug !== slug).slice(0, 4);
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: content.faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+};
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: content.h1,
+  description: content.metaDescription,
+  url: `${company.domain}/diensten/${slug}`,
+  provider: { '@id': company.domain },
+  areaServed: [company.city, company.region],
+};
 ---
 
-<ServicePageLayout
-  title={`${service.name} in Rotterdam | Lekkage Opsporen Rotterdam`}
-  description={`${service.name} in Rotterdam en omgeving. Niet-destructief onderzoek, vast tarief van €395,- excl. btw en een erkend verzekeringsrapport.`}
-  eyebrow={category?.name ?? 'Diensten'}
-  h1={service.name}
-  intro={service.intro}
-  icon={service.icon}
-  breadcrumbs={[
-    { label: 'Diensten', href: '/#diensten' },
-    { label: service.name, href: `/diensten/${service.slug}` },
-  ]}
-  preselect={service.slug}
-  faqs={content.faqs}
+<Layout
+  title={content.metaTitle}
+  description={content.metaDescription}
+  keywords={content.keywords}
 >
-  <section>
-    <h2 class="text-2xl font-extrabold text-ink sm:text-3xl">Zo pakken wij {service.name.toLowerCase()} aan</h2>
-    <ol class="mt-8 flex flex-col gap-6">
-      {steps.map((step, index) => (
-        <li class="flex gap-5 rounded-2xl border border-ink/10 bg-white p-6 shadow-sm">
-          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-primary text-base font-extrabold text-white">{index + 1}</span>
-          <div>
-            <h3 class="text-lg font-bold text-ink">{step.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-ink-muted">{step.text}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  </section>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
 
-  <ContentSections sections={content.sections} />
+  <section class="bg-paper pb-12 pt-10 sm:pt-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Broodkruimels" class="mb-8">
+        <ol class="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
+          <li><a href="/" class="transition-colors hover:text-brand-primary">Home</a></li>
+          <li class="flex items-center gap-2">
+            <Icon name="chevronRight" class="h-3.5 w-3.5" />
+            <a href="/#voor-wie" class="transition-colors hover:text-brand-primary">Voor wie</a>
+          </li>
+          <li class="flex items-center gap-2">
+            <Icon name="chevronRight" class="h-3.5 w-3.5" />
+            <span>{content.h1}</span>
+          </li>
+        </ol>
+      </nav>
 
-  <section class="rounded-2xl bg-brand-tint/60 p-8">
-    <div class="flex items-start gap-4">
-      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-brand-primary">
-        <Icon name="shield" class="h-5 w-5" />
-      </span>
-      <div>
-        <h2 class="text-xl font-bold text-ink">Waarom zonder breekwerk?</h2>
-        <p class="mt-3 text-sm leading-relaxed text-ink-muted">
-          Elk gat in een wand of vloer kost tijd en geld, ook als het lek daar niet blijkt te zitten. Door eerst te meten, weet u vooraf waar het water vandaan komt. Pas daarna bepalen we samen of en waar herstel nodig is.
-        </p>
-        <a href={company.phoneLink} class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-brand-primary transition-colors hover:text-brand-dark">
-          Bel voor advies: {company.phone}
-          <Icon name="arrowRight" class="h-4 w-4" />
-        </a>
+      <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_420px] lg:gap-16">
+        <div>
+          <span class="eyebrow">Rapportage</span>
+          <h1 class="mt-4 font-serif text-3xl font-bold leading-[1.15] text-ink sm:text-4xl lg:text-5xl">{content.h1}</h1>
+          <p class="mt-6 max-w-xl text-lg leading-[1.7] text-ink-muted">{content.intro}</p>
+        </div>
+        <div class="w-full">
+          <LeadForm preselect={slug} />
+        </div>
       </div>
     </div>
   </section>
-</ServicePageLayout>
+
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-16 lg:grid-cols-[1fr_380px]">
+      <div class="flex flex-col gap-14">
+        <section>
+          <h2 class="font-serif text-2xl font-bold leading-[1.2] text-ink sm:text-3xl">Op deze pagina</h2>
+          <nav class="mt-5 rounded-xl border border-line bg-paper p-5">
+            <ol class="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+              {content.sections.map((section, index) => (
+                <li>
+                  <a href={`#sectie-${index + 1}`} class="flex items-center gap-2.5 text-sm font-semibold text-ink-muted no-underline transition-colors hover:text-brand-primary">
+                    <span class="doc-number">{String(index + 1).padStart(2, '0')}</span>
+                    {section.title}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href="#praktijk" class="flex items-center gap-2.5 text-sm font-semibold text-ink-muted no-underline transition-colors hover:text-brand-primary">
+                  <span class="doc-number">{String(content.sections.length + 1).padStart(2, '0')}</span>
+                  {content.praktijk.title}
+                </a>
+              </li>
+            </ol>
+          </nav>
+        </section>
+
+        <ContentSections sections={content.sections} numbered />
+
+        <section id="praktijk" class="scroll-mt-24 rounded-3xl border border-line bg-paper p-7 sm:p-10">
+          <span class="eyebrow">Praktijksituatie</span>
+          <h2 class="mt-4 font-serif text-2xl font-bold leading-[1.2] text-ink sm:text-3xl">{content.praktijk.title}</h2>
+          {content.praktijk.paragraphs.map((paragraph) => (
+            <p class="mt-4 text-base leading-[1.75] text-ink-muted">{paragraph}</p>
+          ))}
+        </section>
+
+        <section>
+          <h2 class="font-serif text-2xl font-bold leading-[1.2] text-ink sm:text-3xl">Relevante onderzoeksmethoden</h2>
+          <ul class="mt-6 flex flex-wrap gap-2.5">
+            {content.methoden.map((methode) => (
+              <li class="flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-ink">
+                <Icon name="check" class="h-3.5 w-3.5 text-brand-primary" />
+                {methode}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="font-serif text-2xl font-bold leading-[1.2] text-ink sm:text-3xl">Voorbereidingschecklist</h2>
+          <ul class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {content.checklist.map((item) => (
+              <li class="flex items-start gap-3 rounded-xl border border-line bg-paper p-4 text-sm font-semibold leading-relaxed text-ink">
+                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-tint">
+                  <Icon name="check" class="h-3 w-3 text-brand-primary" />
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="font-serif text-2xl font-bold leading-[1.2] text-ink sm:text-3xl">Relevante rapportonderdelen</h2>
+          <ol class="mt-6 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {content.rapportOnderdelen.map((onderdeel, index) => (
+              <li class="flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 text-sm font-semibold text-ink">
+                <span class="doc-number">{String(index + 1).padStart(2, '0')}</span>
+                {onderdeel}
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section>
+          <h2 class="font-serif text-2xl font-bold leading-[1.2] text-ink sm:text-3xl">Veelgestelde vragen</h2>
+          <div class="mt-8 flex flex-col gap-3">
+            {content.faqs.map((faq) => (
+              <details class="group rounded-2xl border border-line bg-paper p-6 transition-all duration-300 hover:border-brand-primary/40 open:border-brand-primary/40">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-bold text-ink">
+                  {faq.question}
+                  <Icon name="chevronDown" class="h-5 w-5 shrink-0 text-brand-primary transition-transform duration-300 group-open:rotate-180" />
+                </summary>
+                <p class="mt-4 text-sm leading-[1.75] text-ink-muted">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2 class="font-serif text-2xl font-bold leading-[1.2] text-ink sm:text-3xl">Andere rapporten</h2>
+          <ul class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {related.map((service) => (
+              <li>
+                <a href={`/diensten/${service.slug}`} class="group flex items-center justify-between gap-3 rounded-xl border border-line bg-white px-5 py-4 text-sm font-semibold text-ink transition-all hover:border-brand-primary/40 hover:bg-brand-tint/40">
+                  {service.name}
+                  <Icon name="arrowRight" class="h-4 w-4 shrink-0 text-ink-muted transition-transform group-hover:translate-x-1 group-hover:text-brand-primary" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <aside class="flex flex-col gap-6">
+        <div class="rounded-2xl border border-line bg-white p-7 shadow-sm">
+          <h2 class="font-serif text-lg font-bold text-ink">Wat u ontvangt</h2>
+          <ul class="mt-5 flex flex-col gap-4">
+            {['Onderzoek naar de oorzaak', 'Meetresultaten en fotodocumentatie', 'Helder technisch rapport met conclusie', 'Persoonlijke toelichting van een specialist'].map((benefit) => (
+              <li class="flex items-start gap-3 text-sm leading-relaxed text-ink-muted">
+                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-tint">
+                  <Icon name="check" class="h-3 w-3 text-brand-primary" />
+                </span>
+                {benefit}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-2xl bg-brand-dark p-7 text-white">
+          <p class="text-xs font-bold uppercase tracking-wider text-brand-tint">Vast tarief</p>
+          <p class="mt-2 text-sm font-semibold leading-relaxed">{company.priceText}</p>
+          <a href={company.phoneLink} class="mt-5 flex items-center gap-2 text-base font-bold text-white transition-colors hover:text-brand-tint">
+            <Icon name="phone" class="h-4 w-4" />
+            {company.phone}
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Layout>
