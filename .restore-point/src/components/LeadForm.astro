@@ -1,0 +1,614 @@
+---
+import Icon from '@/components/Icon.astro';
+import { company } from '@/lib/data';
+
+interface Props {
+  preselect?: string;
+}
+
+const { preselect = '' } = Astro.props;
+
+// Doelgroepvoorselectie per dienstenpagina
+const preselectMap: Record<string, string> = {
+  'rapport-voor-verzekering': 'Verzekering',
+  'rapport-voor-vve': 'VvE',
+  'rapport-voor-huurder-verhuurder': 'Huurder of verhuurder',
+  'rapport-voor-vastgoedbeheer': 'Vastgoedbeheer',
+  'rapport-voor-particulieren': 'Eigen administratie',
+};
+
+const resolvedPreselect = preselectMap[preselect] ?? '';
+
+const doelOptions = [
+  { value: 'Verzekering', icon: 'shieldCheck', sub: 'Schade documenteren voor uw verzekeraar' },
+  { value: 'VvE', icon: 'building', sub: 'Gedeelde leidingen of gemeenschappelijke delen' },
+  { value: 'Huurder of verhuurder', icon: 'key', sub: 'Situatie zorgvuldig vastleggen' },
+  { value: 'Vastgoedbeheer', icon: 'folder', sub: 'Overzichtelijke dossiervorming' },
+  { value: 'Eigen administratie', icon: 'fileText', sub: 'Duidelijkheid in uw eigen dossier' },
+  { value: 'Ik wil advies', icon: 'message', sub: 'Eerst in gesprek over de mogelijkheden' },
+];
+
+const situatieOptions = [
+  { value: 'Ik ontdek vocht of waterschade', icon: 'droplet', sub: 'Er is een vochtplek of schade zichtbaar' },
+  { value: 'Ik vermoed een oorzaak', icon: 'search', sub: 'U denkt te weten waar het vandaan komt' },
+  { value: 'De bron is al vastgesteld', icon: 'check', sub: 'Er is al een lekkage gevonden' },
+  { value: 'Er is eerder onderzoek uitgevoerd', icon: 'fileText', sub: 'Bestaande bevindingen laten toetsen' },
+];
+
+const locatieOptions = [
+  { value: 'Plafond', icon: 'ceiling' },
+  { value: 'Muur', icon: 'layout' },
+  { value: 'Vloer', icon: 'floor' },
+  { value: 'Meerdere ruimtes', icon: 'rooms' },
+  { value: 'Andere locatie', icon: 'mapPin' },
+];
+
+const optionClass =
+  'group flex w-full items-center gap-3 rounded-xl border-2 border-line bg-white p-3.5 text-left transition-all duration-200 hover:border-brand-primary hover:bg-brand-tint/40 focus:outline-none focus:ring-2 focus:ring-brand-primary/30 active:scale-[0.99]';
+const inputClass =
+  'w-full rounded-xl border-2 border-line bg-white px-4 py-3 text-base text-gray-900 placeholder:text-gray-400 focus:border-brand-primary focus:outline-none focus:ring-4 focus:ring-brand-primary/10';
+const labelClass = 'text-sm font-semibold text-ink';
+---
+
+<div class="overflow-hidden rounded-[18px] bg-white shadow-2xl" data-lead-form data-preselect={resolvedPreselect}>
+  <div data-header class="px-4 pt-5 sm:px-6">
+    <div class="flex items-center justify-between">
+      <span class="text-xs font-bold uppercase tracking-wider text-brand-primary">Rapportaanvraag</span>
+      <span class="text-xs font-semibold text-gray-500" data-step-label>Stap 1 van 4</span>
+    </div>
+    <div class="mt-3 flex gap-1.5" data-progress aria-hidden="true">
+      {[0, 1, 2, 3].map(() => (
+        <span class="h-1.5 flex-1 overflow-hidden rounded-full bg-gray-100">
+          <span class="block h-full w-0 bg-brand-primary transition-all duration-[220ms] ease-out" data-segment></span>
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-4 p-4 sm:p-6" data-body>
+    <!-- Stap 1: Doel van het rapport -->
+    <section class="flex flex-col gap-3" data-step="doel">
+      <div>
+        <h2 class="text-xl font-bold leading-tight text-ink">Waarvoor heeft u een rapport nodig?</h2>
+        <p class="mt-1 text-sm text-ink-muted">Kies de situatie die het dichtst bij u staat.</p>
+      </div>
+      <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        {doelOptions.map((option) => (
+          <button type="button" class={optionClass} data-option data-field="doel" data-value={option.value}>
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-tint text-brand-primary">
+              <Icon name={option.icon} class="h-5 w-5" />
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-sm font-bold text-ink">{option.value}</span>
+              <span class="block text-xs leading-snug text-ink-muted">{option.sub}</span>
+            </span>
+            <Icon name="chevronRight" class="h-4 w-4 shrink-0 text-gray-400 transition-colors group-hover:text-brand-primary" />
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <!-- Stap 2: Huidige situatie -->
+    <section class="hidden flex-col gap-3" data-step="situatie">
+      <div>
+        <h2 class="text-xl font-bold leading-tight text-ink">Wat is er al bekend over de lekkage?</h2>
+        <p class="mt-1 text-sm text-ink-muted">Zo weten wij welk onderzoek zinvol is.</p>
+      </div>
+      <div class="flex flex-col gap-2.5">
+        {situatieOptions.map((option) => (
+          <button type="button" class={optionClass} data-option data-field="situatie" data-value={option.value}>
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-tint text-brand-primary">
+              <Icon name={option.icon} class="h-5 w-5" />
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-sm font-bold text-ink">{option.value}</span>
+              <span class="block text-xs leading-snug text-ink-muted">{option.sub}</span>
+            </span>
+            <Icon name="chevronRight" class="h-4 w-4 shrink-0 text-gray-400 transition-colors group-hover:text-brand-primary" />
+          </button>
+        ))}
+      </div>
+      <div class="hidden rounded-xl border border-brand-primary/30 bg-brand-tint/60 px-4 py-3 text-sm font-semibold leading-relaxed text-ink" data-bron-notice>
+        Wanneer de bron al is vastgesteld, beoordeelt onze specialist welk aanvullend onderzoek zinvol is om de bevindingen technisch te onderbouwen.
+      </div>
+      <button type="button" class="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-gray-500 transition-colors hover:text-brand-primary" data-back>
+        <Icon name="chevronLeft" class="h-4 w-4" />
+        Terug
+      </button>
+    </section>
+
+    <!-- Stap 3: Schadelocatie -->
+    <section class="hidden flex-col gap-3" data-step="locatie">
+      <div>
+        <h2 class="text-xl font-bold leading-tight text-ink">Waar ziet u de schade?</h2>
+        <p class="mt-1 text-sm text-ink-muted">Kies de plek waar u vocht of schade ziet.</p>
+      </div>
+      <div class="flex flex-col gap-2.5">
+        {locatieOptions.map((option) => (
+          <button type="button" class={optionClass} data-option data-field="locatie" data-value={option.value}>
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-tint text-brand-primary">
+              <Icon name={option.icon} class="h-5 w-5" />
+            </span>
+            <span class="flex-1 text-sm font-bold text-ink">{option.value}</span>
+            <Icon name="chevronRight" class="h-4 w-4 shrink-0 text-gray-400 transition-colors group-hover:text-brand-primary" />
+          </button>
+        ))}
+      </div>
+      <label class="hidden flex-col gap-1.5" data-andere-wrap>
+        <span class={labelClass}>Welke locatie dan?</span>
+        <input type="text" name="andere_locatie" class={inputClass} placeholder="Bijvoorbeeld de kruipruimte of het dak" />
+      </label>
+      <button type="button" class="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-gray-500 transition-colors hover:text-brand-primary" data-back>
+        <Icon name="chevronLeft" class="h-4 w-4" />
+        Terug
+      </button>
+    </section>
+
+    <!-- Stap 4: Contact -->
+    <form class="hidden flex-col gap-4" data-step="contact" novalidate>
+      <div>
+        <h2 class="text-xl font-bold leading-tight text-ink">Waar kunnen wij u bereiken?</h2>
+        <p class="mt-1 text-sm text-ink-muted">Wij nemen telefonisch contact met u op om uw situatie te bespreken.</p>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <label class="flex flex-col gap-1.5">
+          <span class={labelClass}>Volledige naam</span>
+          <input type="text" name="naam" autocomplete="name" required class={inputClass} placeholder="Uw voor- en achternaam" />
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class={labelClass}>Telefoonnummer</span>
+          <input type="tel" name="telefoon" inputmode="tel" autocomplete="tel" required class={inputClass} placeholder="06 12345678" />
+        </label>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <label class="flex flex-col gap-1.5">
+            <span class={labelClass}>Postcode</span>
+            <input type="text" name="postcode" inputmode="numeric" autocomplete="postal-code" required class={inputClass} placeholder="3011 AA" />
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class={labelClass}>Woonplaats</span>
+            <input type="text" name="plaats" autocomplete="address-level2" required class={inputClass} placeholder="Rotterdam" />
+          </label>
+        </div>
+        <label class="flex flex-col gap-1.5">
+          <span class={labelClass}>Straat en huisnummer</span>
+          <input type="text" name="adres" autocomplete="street-address" required class={inputClass} placeholder="Voorbeeldstraat 12" />
+        </label>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <label class="flex flex-col gap-1.5">
+          <span class={labelClass}>E-mailadres <span class="font-normal text-ink-muted">(optioneel)</span></span>
+          <input type="email" name="email" autocomplete="email" class={inputClass} placeholder="naam@voorbeeld.nl" />
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class={labelClass}>Korte situatieomschrijving <span class="font-normal text-ink-muted">(optioneel)</span></span>
+          <textarea name="omschrijving" rows="3" class={inputClass} placeholder="Sinds vorige week een vochtplek onder de badkamer."></textarea>
+        </label>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <span class={labelClass}>Foto's van de schade <span class="font-normal text-ink-muted">(optioneel)</span></span>
+        <label
+          class="flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed border-gray-300 bg-gray-50/60 p-4 transition-colors hover:border-brand-primary hover:bg-brand-tint/50"
+          data-photo-label
+        >
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-brand-primary shadow-sm">
+            <Icon name="camera" class="h-5 w-5" />
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="flex flex-wrap items-center gap-2">
+              <span class="text-sm font-bold text-ink" data-photo-text>Voeg een foto toe</span>
+              <span class="rounded-full bg-brand-tint px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-primary">Optioneel</span>
+            </span>
+            <span class="mt-0.5 block text-xs leading-snug text-ink-muted">Een foto helpt onze specialist uw situatie voor te bereiden.</span>
+          </span>
+          <input type="file" accept="image/*" class="sr-only" data-photo-input />
+        </label>
+        <div class="hidden items-center gap-3 rounded-xl bg-gray-50 p-2 pr-3" data-photo-preview>
+          <img src="" alt="Voorbeeld van de geselecteerde foto" width="48" height="48" class="h-12 w-12 rounded-lg object-cover" data-photo-thumb />
+          <span class="min-w-0 flex-1 truncate text-sm text-ink" data-photo-name></span>
+          <button type="button" class="rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-gray-200 hover:text-error" aria-label="Foto vervangen" data-photo-replace>
+            <Icon name="refresh" class="h-4 w-4" />
+          </button>
+          <button type="button" class="rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-gray-200 hover:text-error" aria-label="Foto wissen" data-photo-remove>
+            <Icon name="close" class="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+
+      <label class="flex items-start gap-2.5 text-xs leading-relaxed text-ink-muted">
+        <input type="checkbox" name="consent" required class="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-300 text-brand-primary focus:ring-brand-primary" />
+        <span>Ik ga akkoord met de <a href="/privacy" class="font-semibold text-brand-primary underline-offset-2 hover:underline">privacyverklaring</a>.</span>
+      </label>
+
+      <input type="text" name="fax_number" value="" tabindex="-1" autocomplete="new-password" aria-hidden="true" style="position: absolute; left: -9999px; top: -9999px;" />
+
+      <p class="hidden rounded-lg bg-error-tint p-3 text-sm font-semibold text-error" role="alert" data-form-error></p>
+
+      <button
+        type="submit"
+        class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-primary px-5 py-4 text-base font-bold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-primary-dark hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-70"
+        data-submit
+      >
+        <span data-submit-label class="inline-flex items-center gap-2">
+          Onderzoek aanvragen
+          <Icon name="arrowRight" class="h-4 w-4" />
+        </span>
+        <span class="hidden items-center gap-2" data-submit-loading>
+          <svg class="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" class="opacity-25"/><path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          Aanvraag versturen...
+        </span>
+      </button>
+
+      <button type="button" class="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-gray-500 transition-colors hover:text-brand-primary" data-back>
+        <Icon name="chevronLeft" class="h-4 w-4" />
+        Terug
+      </button>
+    </form>
+
+    <!-- Succes -->
+    <div class="hidden flex-col gap-4 py-2" data-success>
+      <div class="flex flex-col items-center gap-3 text-center">
+        <span class="flex h-16 w-16 items-center justify-center rounded-full bg-success-tint text-success">
+          <Icon name="check" class="h-8 w-8" />
+        </span>
+        <h2 class="text-xl font-bold text-ink">Uw aanvraag is ontvangen!</h2>
+        <p class="text-sm leading-relaxed text-ink-muted">Wij nemen telefonisch contact met u op om uw situatie en de gewenste rapportage te bespreken.</p>
+      </div>
+      <div class="flex flex-col gap-1.5 rounded-xl bg-gray-50 p-4 text-sm" data-success-summary></div>
+      <div class="flex flex-col gap-3">
+        <a href={company.whatsapp} target="_blank" rel="noopener" data-wa-direct class="btn-whatsapp flex w-full items-center justify-center gap-2 rounded-xl bg-success px-5 py-3.5 text-base font-bold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl" data-whatsapp>
+          <Icon name="whatsapp" class="h-5 w-5" />
+          Bevestig via WhatsApp
+        </a>
+        <a href={company.phoneLink} class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-deep px-5 py-3.5 text-base font-bold text-white transition-all duration-200 hover:bg-brand-primary">
+          <Icon name="phone" class="h-4 w-4" />
+          Direct bellen
+        </a>
+        <button type="button" class="w-full rounded-xl border-2 border-line bg-white px-5 py-3 text-base font-bold text-ink transition-all duration-200 hover:border-brand-primary hover:text-brand-primary" data-new-request>
+          Nieuwe aanvraag
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex items-stretch gap-2 border-t border-line bg-gray-50/80 p-3 sm:p-4" data-form-footer>
+    <a
+      href={company.whatsapp}
+      data-wa-direct
+      class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-success px-4 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+    >
+      <Icon name="whatsapp" class="h-4 w-4" />
+      WhatsApp
+    </a>
+    <a
+      href={company.phoneLink}
+      class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-deep px-4 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:bg-brand-primary hover:shadow-md"
+    >
+      <Icon name="phone" class="h-4 w-4" />
+      Bel ons
+    </a>
+  </div>
+</div>
+
+<style>
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .step-enter {
+    animation: step-in 220ms ease-out;
+  }
+</style>
+
+<script>
+  import { company } from '@/lib/data';
+  import { isValidDutchPhone, isValidPostcode, isValidEmail, sendLead, generateLeadId } from '@/lib/lead';
+  import { readStoredContact, writeStoredContact } from '@/lib/contact-storage';
+  import { compressPhoto, MAX_UPLOAD_BYTES } from '@/lib/photo';
+
+  const STEP_ORDER = ['doel', 'situatie', 'locatie', 'contact'] as const;
+  const KNOWN_SOURCE = 'De bron is al vastgesteld';
+  const OTHER_LOCATION = 'Andere locatie';
+
+  function setupLeadForm(root: HTMLElement) {
+    const initialPreselect = root.dataset.preselect ?? '';
+    let usePreselect = Boolean(initialPreselect);
+    let order: string[] = [];
+    const answers: Record<string, string> = {};
+
+    const applyOrder = () => {
+      order = STEP_ORDER.filter((name) => !(name === 'doel' && usePreselect));
+      if (usePreselect && initialPreselect) answers.doel = initialPreselect;
+    };
+    applyOrder();
+
+    const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-step]'));
+    const segments = Array.from(root.querySelectorAll<HTMLElement>('[data-segment]'));
+    const stepLabel = root.querySelector<HTMLElement>('[data-step-label]');
+    const header = root.querySelector<HTMLElement>('[data-header]');
+    const success = root.querySelector<HTMLElement>('[data-success]');
+    const form = root.querySelector<HTMLFormElement>('form[data-step="contact"]');
+    const errorBox = root.querySelector<HTMLElement>('[data-form-error]');
+    const submitButton = root.querySelector<HTMLButtonElement>('[data-submit]');
+    const submitLabel = root.querySelector<HTMLElement>('[data-submit-label]');
+    const submitLoading = root.querySelector<HTMLElement>('[data-submit-loading]');
+    const bronNotice = root.querySelector<HTMLElement>('[data-bron-notice]');
+    const andereWrap = root.querySelector<HTMLElement>('[data-andere-wrap]');
+    const photoInput = root.querySelector<HTMLInputElement>('[data-photo-input]');
+    const photoPreview = root.querySelector<HTMLElement>('[data-photo-preview]');
+    const photoThumb = root.querySelector<HTMLImageElement>('[data-photo-thumb]');
+    const photoName = root.querySelector<HTMLElement>('[data-photo-name]');
+    const photoRemove = root.querySelector<HTMLButtonElement>('[data-photo-remove]');
+    const photoReplace = root.querySelector<HTMLButtonElement>('[data-photo-replace]');
+    const honeypot = form?.elements.namedItem('fax_number') as HTMLInputElement | null;
+    const whatsappLink = root.querySelector<HTMLAnchorElement>('[data-whatsapp]');
+    const successSummary = root.querySelector<HTMLElement>('[data-success-summary]');
+    const successNewRequest = root.querySelector<HTMLButtonElement>('[data-new-request]');
+    const formFooter = root.querySelector<HTMLElement>('[data-form-footer]');
+
+    let current = 0;
+    let photoData: string | null = null;
+    let thumbUrl: string | null = null;
+    let activeLeadId: string | null = null;
+
+    const scrollToForm = () => {
+      const rect = root.getBoundingClientRect();
+      if (rect.top < 0) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    const showStep = (index: number) => {
+      current = Math.max(0, Math.min(index, order.length - 1));
+      const name = order[current];
+      steps.forEach((step) => {
+        const isActive = step.dataset.step === name;
+        step.classList.toggle('hidden', !isActive);
+        step.classList.toggle('flex', isActive);
+        if (isActive) {
+          step.classList.remove('step-enter');
+          void step.offsetWidth;
+          step.classList.add('step-enter');
+        }
+      });
+      const pct = ((current + 1) / order.length) * 100;
+      segments.forEach((segment, i) => {
+        segment.style.width = `${Math.max(0, Math.min(100, pct * 4 - i * 100))}%`;
+      });
+      if (stepLabel) stepLabel.textContent = `Stap ${current + 1} van ${order.length}`;
+      if (name === 'situatie') bronNotice?.classList.toggle('hidden', answers.situatie !== KNOWN_SOURCE);
+      scrollToForm();
+    };
+
+    const showError = (message: string) => {
+      if (!errorBox) return;
+      errorBox.textContent = message;
+      errorBox.classList.remove('hidden');
+    };
+
+    const hideError = () => errorBox?.classList.add('hidden');
+
+    const setSubmitting = (isSubmitting: boolean) => {
+      if (!submitButton) return;
+      submitButton.disabled = isSubmitting;
+      submitLabel?.classList.toggle('hidden', isSubmitting);
+      submitLabel?.classList.toggle('inline-flex', !isSubmitting);
+      submitLoading?.classList.toggle('hidden', !isSubmitting);
+      submitLoading?.classList.toggle('inline-flex', isSubmitting);
+    };
+
+    const buildWhatsappUrl = (naam: string) => {
+      const lines = [
+        'Hallo, ik heb zojuist een aanvraag voor een lekkagerapport ingediend.',
+        '',
+        `Naam: ${naam || '-'}`,
+        `Doel van het rapport: ${answers.doel || '-'}`,
+        `Huidige situatie: ${answers.situatie || '-'}`,
+        `Schadelocatie: ${answers.locatie || '-'}`,
+        ...(answers.andere_locatie ? [`Andere locatie: ${answers.andere_locatie}`] : []),
+        '',
+        'Graag bespreek ik de mogelijkheden.',
+      ];
+      return `${company.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+    };
+
+    const fillSummaryList = (container: HTMLElement | null) => {
+      if (!container) return;
+      const rows: Array<[string, string]> = [
+        ['Doel van het rapport', answers.doel ?? ''],
+        ['Huidige situatie', answers.situatie ?? ''],
+        ['Schadelocatie', answers.locatie === OTHER_LOCATION && answers.andere_locatie ? answers.andere_locatie : (answers.locatie ?? '')],
+      ];
+      container.innerHTML = '';
+      rows.forEach(([label, value]) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2';
+        const labelEl = document.createElement('span');
+        labelEl.className = 'text-ink-muted';
+        labelEl.textContent = `${label}:`;
+        const valueEl = document.createElement('span');
+        valueEl.className = 'min-w-0 truncate text-right font-bold text-ink';
+        valueEl.textContent = value || '-';
+        row.append(labelEl, valueEl);
+        container.appendChild(row);
+      });
+    };
+
+    const showSuccess = (naam: string) => {
+      steps.forEach((step) => step.classList.add('hidden'));
+      header?.classList.add('hidden');
+      fillSummaryList(successSummary);
+      if (whatsappLink) whatsappLink.href = buildWhatsappUrl(naam);
+      success?.classList.remove('hidden');
+      success?.classList.add('flex');
+      formFooter?.classList.add('hidden');
+      scrollToForm();
+    };
+
+    const clearPhoto = () => {
+      photoData = null;
+      if (photoInput) photoInput.value = '';
+      if (thumbUrl) URL.revokeObjectURL(thumbUrl);
+      thumbUrl = null;
+      photoPreview?.classList.add('hidden');
+      photoPreview?.classList.remove('flex');
+    };
+
+    const handleFile = async (file: File) => {
+      if (!file.type.startsWith('image/') || file.size > MAX_UPLOAD_BYTES) {
+        if (photoInput) photoInput.value = '';
+        showError('Kies een afbeelding van maximaal 10 MB.');
+        return;
+      }
+      try {
+        photoData = await compressPhoto(file);
+      } catch {
+        if (photoInput) photoInput.value = '';
+        showError('Deze foto kon niet worden verwerkt. Kies een andere foto.');
+        return;
+      }
+      hideError();
+      if (thumbUrl) URL.revokeObjectURL(thumbUrl);
+      thumbUrl = URL.createObjectURL(file);
+      if (photoThumb) photoThumb.src = thumbUrl;
+      if (photoName) photoName.textContent = file.name;
+      photoPreview?.classList.remove('hidden');
+      photoPreview?.classList.add('flex');
+    };
+
+    const prefillContact = () => {
+      const stored = readStoredContact();
+      (['naam', 'telefoon', 'postcode', 'email', 'plaats', 'adres'] as const).forEach((field) => {
+        const input = form?.elements.namedItem(field) as HTMLInputElement | null;
+        const value = stored[field];
+        if (input && value) input.value = value;
+      });
+    };
+
+    const resetForm = () => {
+      form?.reset();
+      prefillContact();
+      clearPhoto();
+      hideError();
+      activeLeadId = null;
+      Object.keys(answers).forEach((key) => delete answers[key]);
+      usePreselect = Boolean(initialPreselect);
+      applyOrder();
+      root.querySelectorAll<HTMLElement>('[data-option]').forEach((option) => {
+        option.classList.remove('border-brand-primary', 'bg-brand-tint/60');
+      });
+      andereWrap?.classList.add('hidden');
+      success?.classList.add('hidden');
+      success?.classList.remove('flex');
+      header?.classList.remove('hidden');
+      formFooter?.classList.remove('hidden');
+      showStep(0);
+    };
+
+    successNewRequest?.addEventListener('click', resetForm);
+
+    root.querySelectorAll<HTMLButtonElement>('[data-option]').forEach((option) => {
+      option.addEventListener('click', () => {
+        const field = option.dataset.field ?? '';
+        answers[field] = option.dataset.value ?? '';
+        root.querySelectorAll<HTMLElement>(`[data-option][data-field="${field}"]`).forEach((other) => {
+          other.classList.toggle('border-brand-primary', other === option);
+          other.classList.toggle('bg-brand-tint/60', other === option);
+        });
+        if (field === 'situatie') {
+          bronNotice?.classList.toggle('hidden', option.dataset.value !== KNOWN_SOURCE);
+        }
+        if (field === 'locatie') {
+          andereWrap?.classList.toggle('hidden', option.dataset.value !== OTHER_LOCATION);
+        }
+        const from = order.indexOf(field);
+        window.setTimeout(() => showStep(from + 1), 220);
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-back]').forEach((button) => {
+      button.addEventListener('click', () => showStep(current - 1));
+    });
+
+    photoInput?.addEventListener('change', () => {
+      const file = photoInput.files?.[0];
+      if (file) void handleFile(file);
+    });
+
+    photoReplace?.addEventListener('click', () => photoInput?.click());
+    photoRemove?.addEventListener('click', clearPhoto);
+
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      hideError();
+
+      if (honeypot && honeypot.value.trim() !== '') {
+        showSuccess('');
+        return;
+      }
+
+      const data = new FormData(form);
+      const naam = String(data.get('naam') ?? '').trim();
+      const telefoon = String(data.get('telefoon') ?? '').trim();
+      const postcode = String(data.get('postcode') ?? '').trim();
+      const email = String(data.get('email') ?? '').trim();
+      const plaats = String(data.get('plaats') ?? '').trim();
+      const adres = String(data.get('adres') ?? '').trim();
+      const omschrijving = String(data.get('omschrijving') ?? '').trim();
+      const andereLocatie = String(data.get('andere_locatie') ?? '').trim();
+
+      if (!naam) return showError('Vul uw naam in.');
+      if (!isValidDutchPhone(telefoon)) return showError('Vul een geldig Nederlands telefoonnummer in.');
+      if (!isValidPostcode(postcode)) return showError('Vul een geldige postcode in, bijvoorbeeld 3011 AA.');
+      if (!plaats) return showError('Vul uw woonplaats in.');
+      if (!adres) return showError('Vul uw straat en huisnummer in.');
+      if (email && !isValidEmail(email)) return showError('Vul een geldig e-mailadres in.');
+      if (!data.get('consent')) return showError('Geef toestemming om contact met u op te nemen.');
+
+      const schadeLocatie = answers.locatie === OTHER_LOCATION && andereLocatie ? andereLocatie : (answers.locatie ?? '');
+
+      setSubmitting(true);
+      if (!activeLeadId) activeLeadId = generateLeadId();
+      try {
+        await sendLead({
+          leadType: 'intake',
+          leadId: activeLeadId,
+          fields: {
+            naam,
+            telefoon,
+            telefoonnummer: telefoon,
+            email,
+            adres,
+            postcode,
+            woonplaats: plaats,
+            omschrijving,
+          },
+          answers: {
+            'Doel van het rapport': answers.doel ?? '',
+            'Huidige situatie': answers.situatie ?? '',
+            'Schadelocatie': schadeLocatie,
+            'Aanvullende toelichting': omschrijving,
+          },
+          photos: photoData ? [photoData] : [],
+        });
+        writeStoredContact({ naam, telefoon, email, plaats, postcode });
+        showSuccess(naam);
+      } catch {
+        showError(`Er ging iets mis bij het verzenden. Probeer het opnieuw of bel ons op ${company.phone}.`);
+      } finally {
+        setSubmitting(false);
+      }
+    });
+
+    prefillContact();
+    showStep(0);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-lead-form]').forEach(setupLeadForm);
+</script>

@@ -33,10 +33,12 @@ const woningtypes = [
         <p class="mt-4 text-base leading-[1.75] text-ink-muted">Ons werkgebied bestrijkt Rotterdam en vijftien omliggende gemeenten. De afstanden zijn kort: in de meeste gemeenten zijn wij binnen 30 tot 45 minuten ter plaatse.</p>
         <ul class="mt-8 grid grid-cols-2 gap-2.5">
           {locations.map((location) => (
-            <li class="flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3">
-              <Icon name="mapPin" class="h-4 w-4 shrink-0 text-brand-primary" />
-              <span class="flex-1 text-sm font-semibold text-ink">{location.name}</span>
-              <span class="text-xs font-bold text-brand-primary">{location.arrivalTime}</span>
+            <li>
+              <a href={`/locaties/${location.slug}`} class="group flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 no-underline transition-all hover:-translate-y-0.5 hover:border-brand-primary hover:shadow-md">
+                <Icon name="mapPin" class="h-4 w-4 shrink-0 text-brand-primary" />
+                <span class="flex-1 text-sm font-semibold text-ink transition-colors group-hover:text-brand-primary">{location.name}</span>
+                <span class="text-xs font-bold text-brand-primary">{location.arrivalTime}</span>
+              </a>
             </li>
           ))}
         </ul>

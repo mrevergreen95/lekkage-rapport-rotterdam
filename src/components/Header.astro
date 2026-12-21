@@ -1,7 +1,12 @@
 ---
 import Icon from '@/components/Icon.astro';
 import Logo from '@/components/Logo.astro';
-import { company, reportAudiences } from '@/lib/data';
+import { company, serviceCategories, services, locations } from '@/lib/data';
+
+const servicesByCategory = serviceCategories.map((category) => ({
+  ...category,
+  items: services.filter((service) => service.category === category.slug),
+}));
 
 const navLinkClass =
   'inline-flex items-center gap-1 px-4 py-2 text-sm font-semibold text-ink-muted hover:text-brand-primary transition-colors rounded-lg';
@@ -12,26 +17,55 @@ const navLinkClass =
     <Logo />
 
     <nav class="hidden items-center gap-1 lg:flex" aria-label="Hoofdmenu">
-      <a href="/voorbeeldrapport" class={navLinkClass}>Voorbeeldrapport</a>
+      <a href="/" class={navLinkClass}>Home</a>
 
       <div class="relative" data-dropdown>
         <button type="button" class={navLinkClass} aria-expanded="false" aria-haspopup="true" data-dropdown-trigger>
-          Voor wie
+          Diensten
           <Icon name="chevronDown" class="h-4 w-4 transition-transform duration-200" />
         </button>
-        <div class="invisible absolute left-0 top-full z-50 pt-2 opacity-0 transition-all duration-200" data-dropdown-menu style="min-width: 320px;">
+        <div class="invisible absolute left-0 top-full z-50 pt-2 opacity-0 transition-all duration-200" data-dropdown-menu style="min-width: 560px;">
+          <div class="grid grid-cols-2 gap-1 rounded-xl border border-line bg-white p-3 shadow-xl">
+            {servicesByCategory.map((category) => (
+              <div class="col-span-2 flex flex-col gap-1">
+                <span class="flex items-center gap-2 px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-brand-primary">
+                  <Icon name={category.icon} class="h-3.5 w-3.5" />
+                  {category.name}
+                </span>
+                <div class="columns-2 gap-1">
+                  {category.items.map((service) => (
+                    <a href={`/diensten/${service.slug}`} class="block break-inside-avoid rounded-lg px-3 py-1.5 text-sm text-ink-muted no-underline transition-colors hover:bg-brand-tint hover:text-brand-primary">
+                      {service.name}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="relative" data-dropdown>
+        <button type="button" class={navLinkClass} aria-expanded="false" aria-haspopup="true" data-dropdown-trigger>
+          Werkgebied
+          <Icon name="chevronDown" class="h-4 w-4 transition-transform duration-200" />
+        </button>
+        <div class="invisible absolute left-0 top-full z-50 pt-2 opacity-0 transition-all duration-200" data-dropdown-menu style="min-width: 300px;">
           <div class="rounded-xl border border-line bg-white p-3 shadow-xl">
-            {reportAudiences.map((audience) => (
-              <a href={`/diensten/${audience.slug}`} class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-ink-muted no-underline transition-colors hover:bg-brand-tint hover:text-brand-primary">
-                <Icon name={audience.icon} class="h-4 w-4 text-brand-primary" />
-                {audience.name}
+            <a href="/werkgebied" class="mb-1 flex items-center gap-2 rounded-lg bg-brand-tint px-3 py-2 text-sm font-bold text-brand-primary no-underline">
+              <Icon name="mapPin" class="h-4 w-4" />
+              Alle plaatsen bekijken
+            </a>
+            {locations.map((location) => (
+              <a href={`/locaties/${location.slug}`} class="block rounded-lg px-3 py-1.5 text-sm text-ink-muted no-underline transition-colors hover:bg-brand-tint hover:text-brand-primary">
+                Lekdetectie {location.name}
               </a>
             ))}
           </div>
         </div>
       </div>
 
-      <a href="/werkwijze" class={navLinkClass}>Werkwijze</a>
+      <a href="/voorbeeldrapport" class={navLinkClass}>Voorbeeldrapport</a>
       <a href="/kosten" class={navLinkClass}>Kosten</a>
       <a href="/blog" class={navLinkClass}>Kennisbank</a>
       <a href="/contact" class={navLinkClass}>Contact</a>
@@ -58,26 +92,52 @@ const navLinkClass =
 
   <div class="hidden max-h-[80vh] overflow-y-auto border-t border-line bg-white lg:hidden" data-mobile-panel>
     <div class="flex flex-col gap-1 px-4 py-4">
-      <a href="/voorbeeldrapport" class="rounded-lg px-3 py-3 text-sm font-semibold text-ink no-underline hover:bg-brand-tint">Voorbeeldrapport</a>
+      <a href="/" class="rounded-lg px-3 py-3 text-sm font-semibold text-ink no-underline hover:bg-brand-tint">Home</a>
 
       <details class="group rounded-lg" data-mobile-accordion>
         <summary class="flex cursor-pointer list-none items-center justify-between rounded-lg px-3 py-3 text-sm font-semibold text-ink hover:bg-brand-tint">
-          Voor wie
+          Diensten
           <Icon name="chevronDown" class="h-4 w-4 transition-transform duration-200 group-open:rotate-180" />
         </summary>
         <div class="flex flex-col gap-1 pb-2 pl-2">
-          {reportAudiences.map((audience) => (
-            <a href={`/diensten/${audience.slug}`} class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-ink-muted no-underline hover:bg-brand-tint hover:text-brand-primary">
-              <Icon name={audience.icon} class="h-4 w-4 text-brand-primary" />
-              {audience.name}
+          {servicesByCategory.map((category) => (
+            <details class="group rounded-lg" data-mobile-accordion>
+              <summary class="flex cursor-pointer list-none items-center justify-between rounded-lg px-3 py-2 text-sm font-bold text-ink hover:bg-brand-tint">
+                <span class="flex items-center gap-2">
+                  <Icon name={category.icon} class="h-4 w-4 text-brand-primary" />
+                  {category.name}
+                </span>
+                <Icon name="chevronDown" class="h-3.5 w-3.5 transition-transform duration-200 group-open:rotate-180" />
+              </summary>
+              <div class="flex flex-col gap-1 pb-1 pl-4">
+                {category.items.map((service) => (
+                  <a href={`/diensten/${service.slug}`} class="block rounded-lg px-3 py-2 text-sm text-ink-muted no-underline hover:bg-brand-tint hover:text-brand-primary">
+                    {service.name}
+                  </a>
+                ))}
+              </div>
+            </details>
+          ))}
+        </div>
+      </details>
+
+      <details class="group rounded-lg" data-mobile-accordion>
+        <summary class="flex cursor-pointer list-none items-center justify-between rounded-lg px-3 py-3 text-sm font-semibold text-ink hover:bg-brand-tint">
+          Werkgebied
+          <Icon name="chevronDown" class="h-4 w-4 transition-transform duration-200 group-open:rotate-180" />
+        </summary>
+        <div class="flex flex-col gap-1 pb-2 pl-2">
+          <a href="/werkgebied" class="rounded-lg bg-brand-tint px-3 py-2 text-sm font-bold text-brand-primary no-underline">Alle plaatsen bekijken</a>
+          {locations.map((location) => (
+            <a href={`/locaties/${location.slug}`} class="block rounded-lg px-3 py-2 text-sm text-ink-muted no-underline hover:bg-brand-tint hover:text-brand-primary">
+              Lekdetectie {location.name}
             </a>
           ))}
         </div>
       </details>
 
-      <a href="/werkwijze" class="rounded-lg px-3 py-3 text-sm font-semibold text-ink no-underline hover:bg-brand-tint">Werkwijze</a>
+      <a href="/voorbeeldrapport" class="rounded-lg px-3 py-3 text-sm font-semibold text-ink no-underline hover:bg-brand-tint">Voorbeeldrapport</a>
       <a href="/kosten" class="rounded-lg px-3 py-3 text-sm font-semibold text-ink no-underline hover:bg-brand-tint">Kosten</a>
-      <a href="/werkgebied" class="rounded-lg px-3 py-3 text-sm font-semibold text-ink no-underline hover:bg-brand-tint">Werkgebied</a>
       <a href="/blog" class="rounded-lg px-3 py-3 text-sm font-semibold text-ink no-underline hover:bg-brand-tint">Kennisbank</a>
       <a href="/contact" class="rounded-lg px-3 py-3 text-sm font-semibold text-ink no-underline hover:bg-brand-tint">Contact</a>
 

@@ -1,0 +1,24 @@
+import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
+import { company, services } from '@/lib/data';
+
+const staticPaths = ['/', '/voorbeeldrapport', '/werkwijze', '/kosten', '/werkgebied', '/over-ons', '/contact', '/blog', '/privacy', '/algemene-voorwaarden', '/review'];
+
+export const GET: APIRoute = async () => {
+  const posts = await getCollection('blog');
+  const urls = [
+    ...staticPaths,
+    ...services.map((service) => `/diensten/${service.slug}`),
+    ...posts.map((post) => `/blog/${post.slug}`),
+  ];
+
+  const entries = urls
+    .map((path) => `  <url>\n    <loc>${company.domain}${path}</loc>\n    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>\n  </url>`)
+    .join('\n');
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+
+  return new Response(xml, {
+    headers: { 'Content-Type': 'application/xml' },
+  });
+};

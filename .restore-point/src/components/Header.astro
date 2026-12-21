@@ -1,0 +1,153 @@
+---
+import Icon from '@/components/Icon.astro';
+import Logo from '@/components/Logo.astro';
+import { company, reportAudiences } from '@/lib/data';
+
+const navLinkClass =
+  'inline-flex items-center gap-1 px-4 py-2 text-sm font-semibold text-ink-muted hover:text-brand-primary transition-colors rounded-lg';
+---
+
+<header class="relative z-50 h-20 border-b border-line bg-white">
+  <div class="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <Logo />
+
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Hoofdmenu">
+      <a href="/voorbeeldrapport" class={navLinkClass}>Voorbeeldrapport</a>
+
+      <div class="relative" data-dropdown>
+        <button type="button" class={navLinkClass} aria-expanded="false" aria-haspopup="true" data-dropdown-trigger>
+          Voor wie
+          <Icon name="chevronDown" class="h-4 w-4 transition-transform duration-200" />
+        </button>
+        <div class="invisible absolute left-0 top-full z-50 pt-2 opacity-0 transition-all duration-200" data-dropdown-menu style="min-width: 320px;">
+          <div class="rounded-xl border border-line bg-white p-3 shadow-xl">
+            {reportAudiences.map((audience) => (
+              <a href={`/diensten/${audience.slug}`} class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-semibold text-ink-muted no-underline transition-colors hover:bg-brand-tint hover:text-brand-primary">
+                <Icon name={audience.icon} class="h-4 w-4 text-brand-primary" />
+                {audience.name}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <a href="/werkwijze" class={navLinkClass}>Werkwijze</a>
+      <a href="/kosten" class={navLinkClass}>Kosten</a>
+      <a href="/blog" class={navLinkClass}>Kennisbank</a>
+      <a href="/contact" class={navLinkClass}>Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href="/#rapport-aanvragen"
+        class="hidden items-center gap-2 rounded-xl bg-brand-primary px-5 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-brand-primary-dark hover:shadow-md lg:inline-flex"
+      >
+        Rapport aanvragen
+        <Icon name="arrowRight" class="h-4 w-4" />
+      </a>
+      <button type="button" class="rounded-lg p-2 text-ink hover:bg-brand-tint lg:hidden" aria-label="Menu openen" aria-expanded="false" data-mobile-toggle>
+        <span data-mobile-open>
+          <Icon name="menu" class="h-6 w-6" />
+        </span>
+        <span class="hidden" data-mobile-close-wrapper>
+          <Icon name="close" class="h-6 w-6" />
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div class="hidden max-h-[80vh] overflow-y-auto border-t border-line bg-white lg:hidden" data-mobile-panel>
+    <div class="flex flex-col gap-1 px-4 py-4">
+      <a href="/voorbeeldrapport" class="rounded-lg px-3 py-3 text-sm font-semibold text-ink no-underline hover:bg-brand-tint">Voorbeeldrapport</a>
+
+      <details class="group rounded-lg" data-mobile-accordion>
+        <summary class="flex cursor-pointer list-none items-center justify-between rounded-lg px-3 py-3 text-sm font-semibold text-ink hover:bg-brand-tint">
+          Voor wie
+          <Icon name="chevronDown" class="h-4 w-4 transition-transform duration-200 group-open:rotate-180" />
+        </summary>
+        <div class="flex flex-col gap-1 pb-2 pl-2">
+          {reportAudiences.map((audience) => (
+            <a href={`/diensten/${audience.slug}`} class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-ink-muted no-underline hover:bg-brand-tint hover:text-brand-primary">
+              <Icon name={audience.icon} class="h-4 w-4 text-brand-primary" />
+              {audience.name}
+            </a>
+          ))}
+        </div>
+      </details>
+
+      <a href="/werkwijze" class="rounded-lg px-3 py-3 text-sm font-semibold text-ink no-underline hover:bg-brand-tint">Werkwijze</a>
+      <a href="/kosten" class="rounded-lg px-3 py-3 text-sm font-semibold text-ink no-underline hover:bg-brand-tint">Kosten</a>
+      <a href="/werkgebied" class="rounded-lg px-3 py-3 text-sm font-semibold text-ink no-underline hover:bg-brand-tint">Werkgebied</a>
+      <a href="/blog" class="rounded-lg px-3 py-3 text-sm font-semibold text-ink no-underline hover:bg-brand-tint">Kennisbank</a>
+      <a href="/contact" class="rounded-lg px-3 py-3 text-sm font-semibold text-ink no-underline hover:bg-brand-tint">Contact</a>
+
+      <a
+        href="/#rapport-aanvragen"
+        class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-primary px-5 py-3 text-sm font-bold text-white shadow-md"
+      >
+        Rapport aanvragen
+        <Icon name="arrowRight" class="h-4 w-4" />
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const DROPDOWN_CLOSE_DELAY = 150;
+
+  document.querySelectorAll<HTMLElement>('[data-dropdown]').forEach((dropdown) => {
+    const trigger = dropdown.querySelector<HTMLButtonElement>('[data-dropdown-trigger]');
+    const menu = dropdown.querySelector<HTMLElement>('[data-dropdown-menu]');
+    if (!trigger || !menu) return;
+
+    let closeTimer: number | undefined;
+
+    const open = () => {
+      window.clearTimeout(closeTimer);
+      menu.classList.remove('invisible', 'opacity-0');
+      menu.classList.add('visible', 'opacity-100');
+      trigger.setAttribute('aria-expanded', 'true');
+    };
+    const scheduleClose = () => {
+      closeTimer = window.setTimeout(() => {
+        menu.classList.add('invisible', 'opacity-0');
+        menu.classList.remove('visible', 'opacity-100');
+        trigger.setAttribute('aria-expanded', 'false');
+      }, DROPDOWN_CLOSE_DELAY);
+    };
+
+    trigger.addEventListener('mouseenter', open);
+    trigger.addEventListener('mouseleave', scheduleClose);
+    menu.addEventListener('mouseenter', open);
+    menu.addEventListener('mouseleave', scheduleClose);
+    trigger.addEventListener('click', () => {
+      if (trigger.getAttribute('aria-expanded') === 'true') scheduleClose();
+      else open();
+    });
+    document.addEventListener('click', (event) => {
+      if (!dropdown.contains(event.target as Node)) {
+        window.clearTimeout(closeTimer);
+        closeTimer = window.setTimeout(() => {
+          menu.classList.add('invisible', 'opacity-0');
+          menu.classList.remove('visible', 'opacity-100');
+          trigger.setAttribute('aria-expanded', 'false');
+        }, 0);
+      }
+    });
+  });
+
+  const mobileToggle = document.querySelector<HTMLButtonElement>('[data-mobile-toggle]');
+  const mobilePanel = document.querySelector<HTMLElement>('[data-mobile-panel]');
+  const openIcon = mobileToggle?.querySelector<HTMLElement>('[data-mobile-open]');
+  const closeIcon = mobileToggle?.querySelector<HTMLElement>('[data-mobile-close-wrapper]');
+
+  mobileToggle?.addEventListener('click', () => {
+    if (!mobilePanel) return;
+    const isOpen = !mobilePanel.classList.contains('hidden');
+    mobilePanel.classList.toggle('hidden', isOpen);
+    mobileToggle.setAttribute('aria-expanded', String(!isOpen));
+    mobileToggle.setAttribute('aria-label', isOpen ? 'Menu openen' : 'Menu sluiten');
+    openIcon?.classList.toggle('hidden', !isOpen);
+    closeIcon?.classList.toggle('hidden', isOpen);
+  });
+</script>

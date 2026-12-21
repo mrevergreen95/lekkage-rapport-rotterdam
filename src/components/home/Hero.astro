@@ -1,0 +1,73 @@
+---
+import Icon from '@/components/Icon.astro';
+import LeadForm from '@/components/LeadForm.astro';
+import { company } from '@/lib/data';
+
+const highlights = [
+  'Gerichte lekdetectie met specialistische meetapparatuur',
+  'Inclusief technische rapportage',
+  'Duidelijke bevindingen en fotodocumentatie',
+  'Transparant tarief vooraf',
+];
+---
+
+<section id="rapport-aanvragen" class="relative flex min-h-[760px] items-center justify-center overflow-hidden">
+  <div class="absolute inset-0">
+    <img src="/images/hero-rotterdam.jpg" alt="Woningen in Rotterdam waar lekdetectie en technisch lekonderzoek plaatsvindt" class="h-full w-full object-cover" fetchpriority="high" decoding="async" width="1920" height="1280" />
+  </div>
+  <div class="absolute inset-0 bg-[#092D30]/85"></div>
+
+  <div class="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+    <div class="flex flex-col items-center text-center lg:items-start lg:text-left">
+      <span class="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-tint/40 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-brand-tint">
+        <span class="h-2 w-2 animate-pulse rounded-full bg-brand-tint"></span>
+        Lekdetectie &amp; technische rapportage
+      </span>
+
+      <h1 class="mb-6 font-extrabold leading-[1.15] text-white" style="font-size: clamp(32px, 5vw, 52px);">
+        Lekdetectie in Rotterdam met een<br />
+        <span class="text-brand-tint">technisch lekkagerapport</span>
+      </h1>
+
+      <p class="mb-8 max-w-lg text-lg leading-relaxed text-gray-200">
+        Vocht op het plafond, een natte muur of drukverlies in uw cv? Wijs op de woning waar u het probleem ziet. Wij onderzoeken de oorzaak en leggen onze bevindingen vast in een rapport met foto's en hersteladvies.
+      </p>
+
+      <ul class="mb-8 flex flex-col gap-3">
+        {highlights.map((item) => (
+          <li class="flex items-center gap-3 text-left">
+            <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-tint">
+              <Icon name="check" class="h-3 w-3 text-brand-dark" />
+            </span>
+            <span class="text-sm font-semibold text-white">{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="flex flex-col items-center gap-3 sm:flex-row sm:items-center">
+        <a
+          href="/#rapport-aanvragen"
+          class="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-6 py-3.5 text-base font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:bg-brand-primary-dark"
+        >
+          Lekkage laten opsporen
+          <Icon name="arrowRight" class="h-4 w-4" />
+        </a>
+        <a
+          href="/voorbeeldrapport"
+          class="inline-flex items-center gap-2 rounded-xl border-2 border-white/40 bg-white/10 px-6 py-3.5 text-base font-bold text-white backdrop-blur-sm transition-all hover:border-white hover:bg-white/20"
+        >
+          Bekijk een voorbeeldrapport
+        </a>
+      </div>
+
+      <div class="mt-8 inline-flex flex-col gap-1 rounded-xl border border-white/20 bg-white/10 px-5 py-4 text-left backdrop-blur-sm">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-tint">Vast tarief</span>
+        <span class="text-sm font-semibold leading-relaxed text-white">{company.priceText}</span>
+      </div>
+    </div>
+
+    <div class="mx-auto w-full max-w-[500px] lg:mx-0 lg:justify-self-end">
+      <LeadForm />
+    </div>
+  </div>
+</section>

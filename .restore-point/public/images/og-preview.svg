@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F8FAF7"/>
+  <rect x="0" y="0" width="1200" height="8" fill="#08785E"/>
+  <g transform="translate(90 110)">
+    <rect x="0" y="0" width="72" height="96" rx="12" fill="#103C40"/>
+    <path d="M18 30h36M18 44h44M18 58h26" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M48 62c6 7.4 9 12 9 16.4a9 9 0 0 1-18 0C39 74 42 69.4 48 62z" fill="#08785E" stroke="#ffffff" stroke-width="3.4" stroke-linejoin="round"/>
+  </g>
+  <text x="190" y="160" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#103C40">Lekkage Rapport</text>
+  <text x="190" y="196" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="6" fill="#08785E">ROTTERDAM</text>
+  <text x="90" y="340" font-family="Georgia, serif" font-size="64" font-weight="700" fill="#172C30">Lekkagerapport in Rotterdam</text>
+  <text x="90" y="404" font-family="Arial, sans-serif" font-size="28" fill="#526568">Onderzoek naar de oorzaak. Bevindingen, foto's en</text>
+  <text x="90" y="444" font-family="Arial, sans-serif" font-size="28" fill="#526568">vervolgstappen in &#233;&#233;n technisch rapport.</text>
+  <g transform="translate(90 520)">
+    <rect x="0" y="0" width="340" height="60" rx="12" fill="#08785E"/>
+    <text x="34" y="38" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">www.lekkage-rapport-rotterdam.nl</text>
+  </g>
+  <g transform="translate(760 480)">
+    <rect x="0" y="0" width="350" height="90" rx="14" fill="#ffffff" stroke="#DCE6E2"/>
+    <rect x="20" y="18" width="30" height="30" rx="8" fill="#E6F3ED"/>
+    <path d="M28 38l5 5 9-11" stroke="#08785E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="64" y="40" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#172C30">Meetresultaten &amp; fotodocumentatie</text>
+  </g>
+</svg>

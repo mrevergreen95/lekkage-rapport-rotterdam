@@ -14,9 +14,16 @@ export function generateLeadId(prefix = 'lead'): string {
   return `${prefix}_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
 }
 
+let sessionLeadId: string | null = null;
+
+function getOrCreateLeadId(): string {
+  if (!sessionLeadId) sessionLeadId = generateLeadId();
+  return sessionLeadId;
+}
+
 export async function sendLead({ leadType, fields, answers = {}, photos = [], leadId }: SendLeadInput): Promise<void> {
   const payload = {
-    lead_id: leadId ?? generateLeadId(),
+    lead_id: leadId ?? getOrCreateLeadId(),
     submitted_at: new Date().toISOString(),
     lead_type: leadType,
     client_id: company.clientId,

@@ -1,0 +1,64 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.astro';
+import { company } from '@/lib/data';
+
+const waarden = [
+  { icon: 'search', title: 'Technische deskundigheid', text: 'Wij onderzoeken met professionele apparatuur en interpreteren de resultaten op basis van praktijkervaring in Rotterdam en omgeving.' },
+  { icon: 'eye', title: 'Objectieve bevindingen', text: 'Wij komen vast te stellen wat er aan de hand is, niet wat goed uitkomt. Onze bevindingen zijn onafhankelijk en herhaalbaar.' },
+  { icon: 'fileText', title: 'Heldere documentatie', text: 'Ons rapport schrijft u niet alleen, maar ook voor uw verzekeraar, bestuur of herstelbedrijf: begrijpelijke taal met technische onderbouwing.' },
+  { icon: 'cameraDoc', title: 'Zorgvuldige fotoregistratie', text: 'Elke bevinding wordt vastgelegd met genummerde foto\'s. Wat wij zagen, kan later door iedereen worden nagekeken.' },
+  { icon: 'check', title: 'Begrijpelijke conclusies', text: 'Een conclusie die u niet begrijpt, helpt u niet. Wij leggen uit wat we vonden en wat de volgende stap is.' },
+  { icon: 'clipboard', title: 'Transparante tarieven', text: 'Vast tarief, vooraf gecommuniceerd. Eventueel aanvullend onderzoek gebeurt uitsluitend na uw toestemming.' },
+];
+---
+
+<Layout
+  title="Over ons | Lekkage Rapport Rotterdam"
+  description="Lekkage Rapport Rotterdam is een technisch expertisebureau voor lekkageonderzoek en rapportage. Lees hoe wij werken en waar wij voor staan."
+  keywords="over lekkage rapport rotterdam, lekdetectie expertisebureau, schadeonderzoek Rotterdam, technisch onderzoek lekkage"
+>
+  <section class="bg-paper py-14 sm:py-18">
+    <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+      <span class="eyebrow">Over ons</span>
+      <h1 class="mt-4 font-serif text-3xl font-bold leading-[1.2] text-ink sm:text-5xl">Een onderzoeksbureau met oog voor documentatie</h1>
+      <p class="mt-5 text-lg leading-[1.7] text-ink-muted">Lekkage Rapport Rotterdam is gespecialiseerd in het onderzoeken, documenteren en rapporteren van lekkages en vochtschade. Wij werken voor particulieren, verhuurders, VvE's en vastgoedbeheerders in Rotterdam en omgeving.</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-5 text-base leading-[1.8] text-ink-muted">
+      <p>Een lekkage is zelden een los probleem: het raakt uw woning, uw dossier bij de verzekeraar en soms de verhouding met een verhuurder, buurman of vereniging. Wat u in zo'n situatie nodig heeft, is niet alleen iemand die het lek vindt, maar iemand die de bevindingen zo vastlegt dat u er later mee verder kunt.</p>
+      <p>Precies daar zit onze specialisatie. Wij combineren lekdetectie met professionele rapportage: meetresultaten in overzichtelijke tabellen, fotodocumentatie met genummerde opnames en conclusies die expliciet onderscheid maken tussen waarneming, vermoeden en bevestigde oorzaak.</p>
+      <p>Ons uitgangspunt is non-destructief: metingen aan het oppervlak en inspecties via kleine toegangsopeningen, zodat het onderzoek zelf geen schade toevoegt. Pas wanneer duidelijk is waar het water vandaan komt, is herstel zinvol.</p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {waarden.map((waarde) => (
+        <div class="rounded-2xl border border-line bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+          <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-tint text-brand-primary">
+            <Icon name={waarde.icon} class="h-5 w-5" />
+          </span>
+          <h2 class="mt-5 font-serif text-lg font-bold text-ink">{waarde.title}</h2>
+          <p class="mt-3 text-sm leading-[1.7] text-ink-muted">{waarde.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-brand-dark py-16 text-white">
+    <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+      <h2 class="font-serif text-2xl font-bold sm:text-3xl">Werkzaam in Rotterdam en omgeving</h2>
+      <p class="mt-4 text-base leading-relaxed text-slate-300">Ons kantoor is gevestigd aan de {company.address} in {company.city}. Vanuit hier bedienen wij particuliere woningen, verhuurders, VvE's en bedrijfspanden in heel Rijnmond en de omliggende gemeenten.</p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="/#rapport-aanvragen" class="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-7 py-3 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-brand-primary-dark">
+          Rapport aanvragen
+          <Icon name="arrowRight" class="h-4 w-4" />
+        </a>
+        <a href="/contact" class="inline-flex items-center gap-2 rounded-xl border-2 border-white/25 px-7 py-3 text-sm font-bold text-white transition-all hover:border-white hover:bg-white/10">
+          Neem contact op
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

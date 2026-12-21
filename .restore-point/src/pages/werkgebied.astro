@@ -1,0 +1,93 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.astro';
+import { company, locations } from '@/lib/data';
+
+const woningtypes = [
+  { icon: 'building', title: 'Appartementencomplexen', text: 'Gedeelde leidingen en gemeenschappelijke bouwdelen vragen om onderzoek dat rekening houdt met meerdere eigenaren en bewoners.' },
+  { icon: 'home', title: 'Bovenwoningen', text: 'Vocht in een bovenwoning komt vaak van het dak of van de leidingen van de woning erboven. Wij traceren de route van het water.' },
+  { icon: 'layout', title: 'Portiekwoningen', text: 'In portiekwoningen lopen leidingen vaak langs de portiek en door meerdere verdiepingen. Een lek kan daarbij ver van de schadeplek zitten.' },
+  { icon: 'key', title: 'Huurwoningen', text: 'Bij huurwoningen is het belangrijk dat bevindingen zorgvuldig worden vastgelegd, zodat huurder en verhuurder op dezelfde feiten kunnen bouwen.' },
+  { icon: 'folder', title: 'Bedrijfspanden', text: 'In winkels, kantoren en bedrijfsruimtes telt elke dag sluiting. Wij werken snel en documenteren de bevindingen overzichtelijk voor beheer en verzekeraar.' },
+  { icon: 'layers', title: 'Woningen met meerdere verdiepingen', text: 'Hoe meer verdiepingen, hoe meer mogelijke routes voor water. Metingen op meerdere hoogtes geven uitsluitsel.' },
+];
+---
+
+<Layout
+  title="Werkgebied Rotterdam | Lekkage Rapport Rotterdam"
+  description="Lekonderzoek en lekkagerapportage in Rotterdam en omgeving: van Schiedam en Delft tot Dordrecht en Den Haag. Bekijk of wij ook bij u in de regio actief zijn."
+  keywords="lekkagerapport werkgebied, lekdetectie Rotterdam omgeving, lekonderzoek Zuid-Holland, lekkagerapport Schiedam, lekdetectie Delft"
+>
+  <section class="bg-paper py-14 sm:py-18">
+    <div class="mx-auto max-w-3xl px-4 text-center sm:px-6">
+      <span class="eyebrow">Werkgebied</span>
+      <h1 class="mt-4 font-serif text-3xl font-bold leading-[1.2] text-ink sm:text-5xl">Lekonderzoek in Rotterdam en omgeving</h1>
+      <p class="mt-5 text-lg leading-[1.7] text-ink-muted">Vanuit Rotterdam bedienen wij heel Rijnmond en de omliggende gemeenten. Onderstaand overzicht laat zien waar wij actief zijn en welke situaties wij daar regelmatig tegenkomen.</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1fr]">
+      <div>
+        <h2 class="font-serif text-2xl font-bold text-ink">Waar wij actief zijn</h2>
+        <p class="mt-4 text-base leading-[1.75] text-ink-muted">Ons werkgebied bestrijkt Rotterdam en vijftien omliggende gemeenten. De afstanden zijn kort: in de meeste gemeenten zijn wij binnen 30 tot 45 minuten ter plaatse.</p>
+        <ul class="mt-8 grid grid-cols-2 gap-2.5">
+          {locations.map((location) => (
+            <li class="flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3">
+              <Icon name="mapPin" class="h-4 w-4 shrink-0 text-brand-primary" />
+              <span class="flex-1 text-sm font-semibold text-ink">{location.name}</span>
+              <span class="text-xs font-bold text-brand-primary">{location.arrivalTime}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-8 rounded-2xl border border-line bg-white p-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-brand-primary">Postcodecheck</p>
+          <p class="mt-3 text-sm leading-relaxed text-ink-muted">Twijfelt u of uw postcode binnen ons werkgebied valt? Bel ons of vul de aanvraag in met uw postcode. U hoort dan direct of wij in uw woonplaats actief zijn.</p>
+          <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+            <a href="/#rapport-aanvragen" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-primary px-6 py-3 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-brand-primary-dark">
+              Rapport aanvragen
+              <Icon name="arrowRight" class="h-4 w-4" />
+            </a>
+            <a href={company.phoneLink} class="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-brand-primary px-6 py-3 text-sm font-bold text-brand-primary transition-all hover:bg-brand-primary hover:text-white">
+              <Icon name="phone" class="h-4 w-4" />
+              Direct bellen
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-serif text-2xl font-bold text-ink">Woningtypes in de regio</h2>
+        <p class="mt-4 text-base leading-[1.75] text-ink-muted">Rotterdam en omgeving kent een grote verscheidenheid aan bouw. Elk type vraagt om een eigen aanpak van het onderzoek.</p>
+        <div class="mt-8 flex flex-col gap-4">
+          {woningtypes.map((type) => (
+            <div class="flex gap-4 rounded-2xl border border-line bg-white p-5 shadow-sm">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-tint text-brand-primary">
+                <Icon name={type.icon} class="h-5 w-5" />
+              </span>
+              <div>
+                <h3 class="text-base font-bold text-ink">{type.title}</h3>
+                <p class="mt-1 text-sm leading-relaxed text-ink-muted">{type.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-8 rounded-2xl bg-brand-tint/60 p-6">
+          <h3 class="font-serif text-lg font-bold text-ink">Wanneer is toegang tot aangrenzende woningen belangrijk?</h3>
+          <p class="mt-3 text-sm leading-[1.7] text-ink-muted">Water kent geen eigendomsgrens. Een vochtplek in uw plafond kan komen van een leiding in de woning erboven, of van een gedeelde afvoer in de spouw. Wanneer de vermoedelijke oorzaak buiten uw eigen woning ligt, kan de specialist om toegang tot de aangrenzende ruimte vragen. In een VvE loopt dat vaak via het bestuur of de beheerder. Wij geven vooraf duidelijk aan wanneer extra toegang het onderzoek kansrijker maakt.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-14 rounded-2xl bg-brand-dark p-8 text-center text-white sm:p-12">
+      <h2 class="font-serif text-2xl font-bold sm:text-3xl">Ook in uw gemeente actief</h2>
+      <p class="mt-3 text-base leading-relaxed text-slate-300">Vraag een onderzoek aan en wij bespreken de mogelijkheden voor uw situatie en woonplaats.</p>
+      <a href="/#rapport-aanvragen" class="mt-8 inline-flex items-center gap-2 rounded-xl bg-brand-primary px-7 py-3 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-brand-primary-dark">
+        Rapport aanvragen
+        <Icon name="arrowRight" class="h-4 w-4" />
+      </a>
+    </div>
+  </section>
+</Layout>
